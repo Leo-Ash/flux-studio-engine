@@ -14,7 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          additional_notes: string | null
+          business_description: string | null
+          business_name: string
+          contact_name: string
+          created_at: string
+          current_website: string | null
+          deadline_date: string | null
+          deadline_type: Database["public"]["Enums"]["lead_deadline_type"]
+          discovery_call_scheduled: boolean
+          email: string
+          id: string
+          industry: string | null
+          phone: string | null
+          project_goals: string | null
+          selected_package: Database["public"]["Enums"]["lead_package"]
+          source: string
+          status: Database["public"]["Enums"]["lead_status"]
+          target_audience: string | null
+          unique_value: string | null
+          urgency_level: Database["public"]["Enums"]["lead_urgency"]
+        }
+        Insert: {
+          additional_notes?: string | null
+          business_description?: string | null
+          business_name: string
+          contact_name: string
+          created_at?: string
+          current_website?: string | null
+          deadline_date?: string | null
+          deadline_type?: Database["public"]["Enums"]["lead_deadline_type"]
+          discovery_call_scheduled?: boolean
+          email: string
+          id?: string
+          industry?: string | null
+          phone?: string | null
+          project_goals?: string | null
+          selected_package?: Database["public"]["Enums"]["lead_package"]
+          source?: string
+          status?: Database["public"]["Enums"]["lead_status"]
+          target_audience?: string | null
+          unique_value?: string | null
+          urgency_level?: Database["public"]["Enums"]["lead_urgency"]
+        }
+        Update: {
+          additional_notes?: string | null
+          business_description?: string | null
+          business_name?: string
+          contact_name?: string
+          created_at?: string
+          current_website?: string | null
+          deadline_date?: string | null
+          deadline_type?: Database["public"]["Enums"]["lead_deadline_type"]
+          discovery_call_scheduled?: boolean
+          email?: string
+          id?: string
+          industry?: string | null
+          phone?: string | null
+          project_goals?: string | null
+          selected_package?: Database["public"]["Enums"]["lead_package"]
+          source?: string
+          status?: Database["public"]["Enums"]["lead_status"]
+          target_audience?: string | null
+          unique_value?: string | null
+          urgency_level?: Database["public"]["Enums"]["lead_urgency"]
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +91,10 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      lead_deadline_type: "fixed" | "flexible"
+      lead_package: "standard" | "premium" | "custom"
+      lead_status: "new" | "contacted" | "qualified" | "won" | "lost"
+      lead_urgency: "low" | "medium" | "high"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +221,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      lead_deadline_type: ["fixed", "flexible"],
+      lead_package: ["standard", "premium", "custom"],
+      lead_status: ["new", "contacted", "qualified", "won", "lost"],
+      lead_urgency: ["low", "medium", "high"],
+    },
   },
 } as const
