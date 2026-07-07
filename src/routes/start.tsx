@@ -16,7 +16,7 @@ import { submitLead, markDiscoveryScheduled, type LeadInput } from "@/lib/leads.
 import { cn } from "@/lib/utils";
 
 // TODO: replace with the studio's real Calendly scheduling link.
-const CALENDLY_URL = "https://calendly.com/flux-studios/discovery-call";
+const CALENDLY_URL = "https://calendly.com/leuleyob/30min";
 
 const searchSchema = z.object({
   package: z.enum(["standard", "premium", "custom"]).catch("premium"),
