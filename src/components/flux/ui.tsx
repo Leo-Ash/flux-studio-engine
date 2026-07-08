@@ -1,14 +1,26 @@
-import { type ReactNode, useRef } from "react";
+import { type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useInView } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useReveal, useMagnetic } from "./interactions";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+const container: Variants = {
+  hidden: {},
+  show: (stagger: number = 0.06) => ({
+    transition: { staggerChildren: stagger },
+  }),
+};
+
+const word: Variants = {
+  hidden: { y: "110%", opacity: 0, rotateX: 55 },
+  show: { y: "0%", opacity: 1, rotateX: 0, transition: { duration: 1, ease: EASE } },
+};
+
 /**
  * Splits a headline into words that rise + fade + rotateX into place when the
- * element scrolls into view.
+ * element scrolls into view. Uses the canonical whileInView + variants pattern.
  */
 export function WordReveal({
   text,
@@ -23,25 +35,30 @@ export function WordReveal({
   stagger?: number;
   el?: "h1" | "h2" | "p" | "span";
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const words = text.split(" ");
   const Tag = motion[el] as typeof motion.h1;
 
   return (
-    <Tag ref={ref as never} className={className} style={{ perspective: 800 }}>
-      {words.map((word, i) => (
+    <Tag
+      className={className}
+      style={{ perspective: 800 }}
+      variants={container}
+      custom={stagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-10% 0px" }}
+      transition={{ delayChildren: delay }}
+    >
+      {words.map((w, i) => (
         <span
-          key={`${word}-${i}`}
+          key={`${w}-${i}`}
           style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top" }}
         >
           <motion.span
+            variants={word}
             style={{ display: "inline-block", transformOrigin: "bottom" }}
-            initial={{ y: "110%", opacity: 0, rotateX: 55 }}
-            animate={inView ? { y: "0%", opacity: 1, rotateX: 0 } : undefined}
-            transition={{ duration: 1, ease: EASE, delay: delay + i * stagger }}
           >
-            {word}
+            {w}
             {i < words.length - 1 ? "\u00A0" : ""}
           </motion.span>
         </span>
