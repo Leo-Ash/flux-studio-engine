@@ -167,14 +167,28 @@ function Index() {
             <Reveal delay={340} className="lg:pb-4">
               <div className="grid grid-cols-3 gap-6 border-t border-border pt-8 lg:grid-cols-1 lg:gap-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                 {[
-                  { k: <CountUp to={100} suffix="%" />, v: "Custom, never templated" },
-                  { k: <CountUp to={0} prefix="$" />, v: "To see your concept" },
-                  { k: <><CountUp to={1} />–<CountUp to={2} />wk</>, v: "To first direction" },
+                  {
+                    k: <CountUp to={100} suffix="%" className="text-flux-gradient" />,
+                    v: "Custom, never templated",
+                  },
+                  {
+                    k: <CountUp to={0} prefix="$" className="text-flux-gradient" />,
+                    v: "To see your concept",
+                  },
+                  {
+                    k: (
+                      <span className="inline-flex items-baseline">
+                        <CountUp to={1} className="text-flux-gradient" />
+                        <span className="text-flux-gradient">–</span>
+                        <CountUp to={2} className="text-flux-gradient" />
+                        <span className="text-flux-gradient">wk</span>
+                      </span>
+                    ),
+                    v: "To first direction",
+                  },
                 ].map((s, i) => (
                   <div key={i}>
-                    <div className="text-3xl font-semibold text-flux-gradient md:text-4xl">
-                      {s.k}
-                    </div>
+                    <div className="text-3xl font-semibold md:text-4xl">{s.k}</div>
                     <div className="mt-1 text-xs leading-snug text-muted-foreground">
                       {s.v}
                     </div>
