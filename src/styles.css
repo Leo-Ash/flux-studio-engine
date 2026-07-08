@@ -131,11 +131,38 @@
 
 @layer components {
   .glass {
-    background: color-mix(in oklab, var(--card) 55%, transparent);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid var(--border);
+    position: relative;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--card) 62%, transparent),
+      color-mix(in oklab, var(--card) 40%, transparent)
+    );
+    backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid transparent;
+    background-clip: padding-box;
     box-shadow: var(--shadow-glass);
+  }
+
+  /* Refractive gradient hairline edge — "carved from frosted crystal". */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      oklch(1 0 0 / 0.35),
+      oklch(1 0 0 / 0.04) 40%,
+      transparent 60%,
+      color-mix(in oklab, var(--flux) 40%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
 
   .text-flux-gradient {
@@ -149,6 +176,91 @@
     background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
     height: 1px;
     width: 100%;
+  }
+
+  /* Animated gradient section divider. */
+  .flux-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--flux) 70%, transparent) 50%,
+      transparent
+    );
+    background-size: 220% 100%;
+    animation: flux-sheen 6s linear infinite;
+  }
+
+  /* Liquid-fill hover for magnetic buttons. */
+  .liquid-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--gradient-flux);
+    transform: translateY(101%);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .liquid-btn:hover::after {
+    transform: translateY(0);
+  }
+
+  /* Grain / noise veil — keeps the dark field from feeling flat. */
+  .flux-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Custom cursor. */
+  .flux-cursor-dot,
+  .flux-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    border-radius: 9999px;
+    transition: opacity 0.3s ease;
+  }
+  .flux-cursor-dot {
+    height: 7px;
+    width: 7px;
+    background: var(--flux-soft);
+    box-shadow: 0 0 12px color-mix(in oklab, var(--flux) 80%, transparent);
+  }
+  .flux-cursor-ring {
+    height: 34px;
+    width: 34px;
+    border: 1.5px solid color-mix(in oklab, var(--flux) 55%, transparent);
+    transition:
+      width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background 0.3s ease,
+      opacity 0.3s ease;
+  }
+  .flux-cursor-ring[data-active="true"] {
+    height: 56px;
+    width: 56px;
+    background: color-mix(in oklab, var(--flux) 12%, transparent);
+    border-color: color-mix(in oklab, var(--flux) 80%, transparent);
+  }
+  .flux-cursor-ring[data-press="true"] {
+    height: 26px;
+    width: 26px;
+  }
+  body.flux-cursor-active {
+    cursor: none;
+  }
+  body.flux-cursor-active a,
+  body.flux-cursor-active button,
+  body.flux-cursor-active [role="button"] {
+    cursor: none;
   }
 }
 
@@ -174,4 +286,9 @@
 @keyframes flux-pulse {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 0.9; }
+}
+
+@keyframes flux-sheen {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
 }

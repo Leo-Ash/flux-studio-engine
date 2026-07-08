@@ -1,7 +1,67 @@
-import { type ReactNode } from "react";
+import { type ReactNode, createElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { useReveal, useMagnetic } from "./interactions";
 import { cn } from "@/lib/utils";
+
+/**
+ * Splits a headline into words that rise + fade + rotateX into place when the
+ * element scrolls into view. Pure CSS transitions (IntersectionObserver gated)
+ * — no WAAPI, no runtime animation library, SSR-safe.
+ */
+export function WordReveal({
+  text,
+  className,
+  delay = 0,
+  stagger = 60,
+  el = "h1",
+}: {
+  text: string;
+  className?: string;
+  /** base delay in ms */
+  delay?: number;
+  /** per-word stagger in ms */
+  stagger?: number;
+  el?: "h1" | "h2" | "p" | "span";
+}) {
+  const { ref, shown } = useReveal<HTMLHeadingElement>({ threshold: 0.2 });
+  const words = text.split(" ");
+
+  return createElement(
+    el,
+    { ref, className, style: { perspective: "800px" } },
+    words.map((w, i) => (
+      <span
+        key={`${w}-${i}`}
+        style={{
+          display: "inline-block",
+          overflow: "hidden",
+          verticalAlign: "top",
+        }}
+      >
+        <span
+          style={{
+            display: "inline-block",
+            transformOrigin: "bottom",
+            transform: shown ? "translateY(0) rotateX(0)" : "translateY(110%) rotateX(50deg)",
+            opacity: shown ? 1 : 0,
+            transition:
+              "transform 1s cubic-bezier(0.16,1,0.3,1), opacity 1s cubic-bezier(0.16,1,0.3,1)",
+            transitionDelay: `${delay + i * stagger}ms`,
+            willChange: "transform, opacity",
+          }}
+        >
+          {w}
+          {i < words.length - 1 ? "\u00A0" : ""}
+        </span>
+      </span>
+    )),
+  );
+}
+
+/** A thin divider with an animated gradient sheen. */
+export function GradientDivider({ className }: { className?: string }) {
+  return <div className={cn("flux-divider", className)} aria-hidden="true" />;
+}
 
 export function Reveal({
   children,
@@ -41,11 +101,11 @@ export function MagneticLink({
 }) {
   const ref = useMagnetic<HTMLAnchorElement>();
   const base =
-    "group relative inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[background,color,box-shadow] duration-500 will-change-transform";
+    "liquid-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[color,box-shadow] duration-500 will-change-transform";
   const styles =
     variant === "primary"
-      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)] hover:brightness-110"
-      : "border border-border text-foreground hover:border-flux/60 hover:text-flux";
+      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)]"
+      : "border border-border text-foreground hover:text-primary-foreground";
   return (
     <Link
       to={to}
@@ -53,7 +113,7 @@ export function MagneticLink({
       ref={ref as never}
       className={cn(base, styles, className)}
     >
-      {children}
+      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
     </Link>
   );
 }
@@ -75,11 +135,11 @@ export function MagneticButton({
 }) {
   const ref = useMagnetic<HTMLButtonElement>();
   const base =
-    "group relative inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[background,color,box-shadow,opacity] duration-500 will-change-transform disabled:cursor-not-allowed disabled:opacity-50";
+    "liquid-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[color,box-shadow,opacity] duration-500 will-change-transform disabled:cursor-not-allowed disabled:opacity-50";
   const styles =
     variant === "primary"
-      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)] hover:brightness-110"
-      : "border border-border text-foreground hover:border-flux/60 hover:text-flux";
+      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)]"
+      : "border border-border text-foreground hover:text-primary-foreground";
   return (
     <button
       ref={ref}
@@ -88,7 +148,7 @@ export function MagneticButton({
       disabled={disabled}
       className={cn(base, styles, className)}
     >
-      {children}
+      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
     </button>
   );
 }
