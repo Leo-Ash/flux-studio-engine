@@ -142,9 +142,9 @@ function Index() {
 
               <Reveal delay={180}>
                 <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                  Most agencies ask for a deposit before you've seen a thing. We do the
-                  opposite. See your future website first — a real, custom concept — and
-                  pay only when you decide it's worth building.
+                  Most agencies ask for a deposit before you've seen a thing. We do the opposite.
+                  See your future website first — a real, custom concept — and pay only when you
+                  decide it's worth building.
                 </p>
               </Reveal>
 
@@ -189,9 +189,7 @@ function Index() {
                 ].map((s, i) => (
                   <div key={i}>
                     <div className="text-3xl font-semibold md:text-4xl">{s.k}</div>
-                    <div className="mt-1 text-xs leading-snug text-muted-foreground">
-                      {s.v}
-                    </div>
+                    <div className="mt-1 text-xs leading-snug text-muted-foreground">{s.v}</div>
                   </div>
                 ))}
               </div>
@@ -213,13 +211,13 @@ function Index() {
           <Reveal delay={120}>
             <div className="space-y-8 text-lg leading-relaxed text-muted-foreground">
               <p>
-                We don't ask you to trust screenshots, portfolios, or promises. Every
-                project begins with a free discovery process — a short call, then a
-                website designed specifically for your business, at no cost.
+                We don't ask you to trust screenshots, portfolios, or promises. Every project begins
+                with a free discovery process — a short call, then a website designed specifically
+                for your business, at no cost.
               </p>
               <p className="text-foreground">
-                You're not paying us to see an idea. You pay only when you decide you
-                want that website built, polished, and working for you.
+                You're not paying us to see an idea. You pay only when you decide you want that
+                website built, polished, and working for you.
               </p>
               <div className="grid gap-6 pt-4 sm:grid-cols-3">
                 {[
@@ -267,11 +265,10 @@ function Index() {
           />
           <Reveal delay={200}>
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Exceptional work should earn your confidence, not your deposit. Every
-              project begins with a free consultation and a personalized website
-              demonstration. If you don't love the direction, you pay nothing. If you
-              do, we'll refine every detail, launch it professionally, and help your
-              business make the best possible first impression online.
+              Exceptional work should earn your confidence, not your deposit. Every project begins
+              with a free consultation and a personalized website demonstration. If you don't love
+              the direction, you pay nothing. If you do, we'll refine every detail, launch it
+              professionally, and help your business make the best possible first impression online.
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -295,8 +292,8 @@ function Index() {
                 Choose a starting point.
               </h2>
               <p className="mt-5 text-muted-foreground">
-                Every path begins with a free homepage concept. Pick the scope that
-                fits — we'll refine it together on the call.
+                Every path begins with a free homepage concept. Pick the scope that fits — we'll
+                refine it together on the call.
               </p>
             </div>
           </Reveal>
@@ -321,8 +318,8 @@ function Index() {
                 See your business, reimagined.
               </h2>
               <p className="mx-auto mt-5 max-w-lg text-muted-foreground">
-                Request your free custom homepage concept today. No payment, no
-                obligation — just a direction worth building.
+                Request your free custom homepage concept today. No payment, no obligation — just a
+                direction worth building.
               </p>
               <div className="mt-10 flex justify-center">
                 <MagneticLink to="/start" search={{ package: "premium" }}>

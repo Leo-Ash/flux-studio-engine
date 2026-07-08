@@ -26,9 +26,15 @@ export function FluxNav() {
         </Link>
 
         <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          <a href="/#ethos" className="transition-colors hover:text-foreground">Ethos</a>
-          <a href="/#process" className="transition-colors hover:text-foreground">Process</a>
-          <a href="/#pricing" className="transition-colors hover:text-foreground">Pricing</a>
+          <a href="/#ethos" className="transition-colors hover:text-foreground">
+            Ethos
+          </a>
+          <a href="/#process" className="transition-colors hover:text-foreground">
+            Process
+          </a>
+          <a href="/#pricing" className="transition-colors hover:text-foreground">
+            Pricing
+          </a>
         </div>
 
         <Link

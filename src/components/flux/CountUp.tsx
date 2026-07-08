@@ -51,7 +51,9 @@ export function CountUp({
       className={className}
       style={{
         display: "inline-block",
-        transform: shown ? "perspective(600px) rotateY(0deg)" : "perspective(600px) rotateY(-24deg)",
+        transform: shown
+          ? "perspective(600px) rotateY(0deg)"
+          : "perspective(600px) rotateY(-24deg)",
         transition: "transform 1.1s cubic-bezier(0.16,1,0.3,1)",
       }}
     >

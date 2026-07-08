@@ -1,11 +1,6 @@
 import { Suspense, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import {
-  Environment,
-  Float,
-  Lightformer,
-  MeshTransmissionMaterial,
-} from "@react-three/drei";
+import { Environment, Float, Lightformer, MeshTransmissionMaterial } from "@react-three/drei";
 import * as THREE from "three";
 import { useHydrated, useFinePointer, usePrefersReducedMotion } from "./useHydrated";
 
@@ -79,24 +74,14 @@ export function HeroArtifact({ className = "" }: { className?: string }) {
           <pointLight position={[-6, -3, 2]} intensity={0.6} color="#5b7cff" />
           <Artifact reactive />
           <Environment resolution={128}>
-            <Lightformer
-              intensity={2}
-              position={[0, 3, 4]}
-              scale={[8, 3, 1]}
-              color="#dff4fb"
-            />
+            <Lightformer intensity={2} position={[0, 3, 4]} scale={[8, 3, 1]} color="#dff4fb" />
             <Lightformer
               intensity={1.4}
               position={[-4, -2, -2]}
               scale={[6, 6, 1]}
               color="#57c7e3"
             />
-            <Lightformer
-              intensity={1}
-              position={[4, 1, -3]}
-              scale={[4, 4, 1]}
-              color="#3b5bff"
-            />
+            <Lightformer intensity={1} position={[4, 1, -3]} scale={[4, 4, 1]} color="#3b5bff" />
           </Environment>
         </Suspense>
       </Canvas>
