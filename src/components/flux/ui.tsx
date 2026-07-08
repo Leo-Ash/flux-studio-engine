@@ -93,11 +93,11 @@ export function MagneticLink({
 }) {
   const ref = useMagnetic<HTMLAnchorElement>();
   const base =
-    "group relative inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[background,color,box-shadow] duration-500 will-change-transform";
+    "liquid-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[color,box-shadow] duration-500 will-change-transform";
   const styles =
     variant === "primary"
-      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)] hover:brightness-110"
-      : "border border-border text-foreground hover:border-flux/60 hover:text-flux";
+      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)]"
+      : "border border-border text-foreground hover:text-primary-foreground";
   return (
     <Link
       to={to}
@@ -105,7 +105,7 @@ export function MagneticLink({
       ref={ref as never}
       className={cn(base, styles, className)}
     >
-      {children}
+      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
     </Link>
   );
 }
