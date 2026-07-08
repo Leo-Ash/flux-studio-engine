@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView, useMotionValue, useSpring, animate } from "motion/react";
+import { useReveal } from "./interactions";
 
 /**
  * Counts up to a target when scrolled into view, with a subtle Y-axis tilt as
- * it settles. `prefix`/`suffix` frame the number (e.g. "$", "%", "wk").
+ * it settles. Pure rAF + IntersectionObserver — no animation library.
  */
 export function CountUp({
   to,
@@ -18,35 +18,46 @@ export function CountUp({
   decimals?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
-  const [display, setDisplay] = useState(prefix + (0).toFixed(decimals) + suffix);
-  const rot = useMotionValue(-24);
-  const spring = useSpring(rot, { stiffness: 120, damping: 16 });
+  const { ref, shown } = useReveal<HTMLSpanElement>({ threshold: 0.3 });
+  const [value, setValue] = useState(0);
+  const started = useRef(false);
 
   useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, {
-      duration: 1.6,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(prefix + v.toFixed(decimals) + suffix),
-    });
-    rot.set(0);
-    return () => controls.stop();
-  }, [inView, to, prefix, suffix, decimals, rot]);
+    if (!shown || started.current) return;
+    started.current = true;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const unsub = spring.on("change", (v) => {
-      el.style.transform = `perspective(600px) rotateY(${v}deg)`;
-    });
-    return unsub;
-  }, [spring]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(to);
+      return;
+    }
+
+    const duration = 1500;
+    const start = performance.now();
+    let raf = 0;
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3); // cubic-out
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      setValue(to * ease(t));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [shown, to]);
 
   return (
-    <span ref={ref} className={className} style={{ display: "inline-block" }}>
-      {display}
+    <span
+      ref={ref}
+      className={className}
+      style={{
+        display: "inline-block",
+        transform: shown ? "perspective(600px) rotateY(0deg)" : "perspective(600px) rotateY(-24deg)",
+        transition: "transform 1.1s cubic-bezier(0.16,1,0.3,1)",
+      }}
+    >
+      {prefix}
+      {value.toFixed(decimals)}
+      {suffix}
     </span>
   );
 }
