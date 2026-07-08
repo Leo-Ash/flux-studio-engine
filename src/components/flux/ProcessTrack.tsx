@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef } from "react";
 
 export interface Step {
   n: string;
@@ -8,35 +7,84 @@ export interface Step {
 }
 
 /**
- * Desktop: a scroll-pinned horizontal track — cards translate in from the right
- * and rotate in 3D as the section scrolls. Mobile: a clean vertical stack (the
- * 3D track degrades to simple reveals for performance).
+ * Desktop: a scroll-pinned horizontal track — cards slide across and rotate in
+ * 3D as the section scrolls. Mobile: a clean vertical stack. Driven by a plain
+ * rAF scroll loop + refs for rock-solid performance and SSR safety.
  */
 export function ProcessTrack({ steps }: { steps: Step[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: wrapRef,
-    offset: ["start start", "end end"],
-  });
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Slide the track across; leave head/tail padding so first/last card breathe.
-  const x = useTransform(scrollYProgress, [0, 1], ["2%", "-72%"]);
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const track = trackRef.current;
+    if (!wrap || !track) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+
+    let raf = 0;
+    const update = () => {
+      const rect = wrap.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
+
+      // Slide the whole track from a small head offset to reveal the last card.
+      const shift = p * (track.scrollWidth - window.innerWidth + window.innerWidth * 0.12);
+      track.style.transform = `translate3d(${-shift}px,0,0)`;
+
+      // Per-card 3D lean based on horizontal position relative to viewport center.
+      const vw = window.innerWidth;
+      for (const card of cardRefs.current) {
+        if (!card) continue;
+        const cr = card.getBoundingClientRect();
+        const center = cr.left + cr.width / 2;
+        const rel = (center - vw / 2) / vw; // -0.5..0.5-ish
+        const rotY = Math.max(-16, Math.min(16, -rel * 26));
+        const op = Math.max(0.4, 1 - Math.abs(rel) * 0.9);
+        card.style.transform = `perspective(1200px) rotateY(${rotY}deg)`;
+        card.style.opacity = String(op);
+      }
+      raf = requestAnimationFrame(update);
+    };
+    raf = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
     <>
       {/* Desktop pinned track */}
-      <div ref={wrapRef} className="relative hidden h-[320vh] md:block">
+      <div ref={wrapRef} className="relative hidden h-[340vh] md:block">
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-          <motion.div style={{ x }} className="flex gap-8 pl-6 lg:pl-[8vw]">
+          <div
+            ref={trackRef}
+            className="flex gap-8 pl-[6vw] will-change-transform"
+            style={{ transition: "none" }}
+          >
             {steps.map((s, i) => (
-              <TrackCard key={s.n} step={s} progress={scrollYProgress} index={i} total={steps.length} />
+              <div
+                key={s.n}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                className="glass relative flex h-[62vh] w-[70vw] shrink-0 flex-col justify-between rounded-[2rem] p-10 will-change-transform lg:w-[40vw]"
+              >
+                <div className="text-8xl font-semibold leading-none text-flux-gradient opacity-90">
+                  {s.n}
+                </div>
+                <div>
+                  <h3 className="text-3xl text-foreground md:text-4xl">{s.t}</h3>
+                  <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
+                    {s.d}
+                  </p>
+                </div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Mobile vertical stack */}
-      <div className="grid gap-4 md:hidden">
+      <div className="grid gap-4 px-6 md:hidden">
         {steps.map((s) => (
           <div key={s.n} className="glass rounded-3xl p-7">
             <div className="text-sm font-semibold tracking-[0.2em] text-flux">{s.n}</div>
@@ -46,36 +94,5 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
         ))}
       </div>
     </>
-  );
-}
-
-function TrackCard({
-  step,
-  progress,
-  index,
-  total,
-}: {
-  step: Step;
-  progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  index: number;
-  total: number;
-}) {
-  const center = (index + 0.5) / total;
-  const rotateY = useTransform(progress, [center - 0.4, center, center + 0.4], [16, 0, -16]);
-  const opacity = useTransform(progress, [center - 0.45, center - 0.1, center + 0.35], [0.4, 1, 1]);
-
-  return (
-    <motion.div
-      style={{ rotateY, opacity, transformPerspective: 1200 }}
-      className="glass relative flex h-[62vh] w-[78vw] shrink-0 flex-col justify-between rounded-[2rem] p-10 lg:w-[42vw]"
-    >
-      <div className="text-8xl font-semibold leading-none text-flux-gradient opacity-90">
-        {step.n}
-      </div>
-      <div>
-        <h3 className="text-3xl text-foreground md:text-4xl">{step.t}</h3>
-        <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{step.d}</p>
-      </div>
-    </motion.div>
   );
 }
