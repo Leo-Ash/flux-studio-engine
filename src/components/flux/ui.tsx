@@ -1,69 +1,60 @@
-import { type ReactNode } from "react";
+import { type ReactNode, createElement } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, type Variants } from "motion/react";
 import { useReveal, useMagnetic } from "./interactions";
 import { cn } from "@/lib/utils";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const container: Variants = {
-  hidden: {},
-  show: (stagger: number = 0.06) => ({
-    transition: { staggerChildren: stagger },
-  }),
-};
-
-const word: Variants = {
-  hidden: { y: "110%", opacity: 0, rotateX: 55 },
-  show: { y: "0%", opacity: 1, rotateX: 0, transition: { duration: 1, ease: EASE } },
-};
-
 /**
  * Splits a headline into words that rise + fade + rotateX into place when the
- * element scrolls into view. Uses the canonical whileInView + variants pattern.
+ * element scrolls into view. Pure CSS transitions (IntersectionObserver gated)
+ * — no WAAPI, no runtime animation library, SSR-safe.
  */
 export function WordReveal({
   text,
   className,
   delay = 0,
-  stagger = 0.06,
+  stagger = 60,
   el = "h1",
 }: {
   text: string;
   className?: string;
+  /** base delay in ms */
   delay?: number;
+  /** per-word stagger in ms */
   stagger?: number;
   el?: "h1" | "h2" | "p" | "span";
 }) {
+  const { ref, shown } = useReveal<HTMLHeadingElement>({ threshold: 0.2 });
   const words = text.split(" ");
-  const Tag = motion[el] as typeof motion.h1;
 
-  return (
-    <Tag
-      className={className}
-      style={{ perspective: 800 }}
-      variants={container}
-      custom={stagger}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ delayChildren: delay }}
-    >
-      {words.map((w, i) => (
+  return createElement(
+    el,
+    { ref, className, style: { perspective: "800px" } },
+    words.map((w, i) => (
+      <span
+        key={`${w}-${i}`}
+        style={{
+          display: "inline-block",
+          overflow: "hidden",
+          verticalAlign: "top",
+        }}
+      >
         <span
-          key={`${w}-${i}`}
-          style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top" }}
+          style={{
+            display: "inline-block",
+            transformOrigin: "bottom",
+            transform: shown ? "translateY(0) rotateX(0)" : "translateY(110%) rotateX(50deg)",
+            opacity: shown ? 1 : 0,
+            transition:
+              "transform 1s cubic-bezier(0.16,1,0.3,1), opacity 1s cubic-bezier(0.16,1,0.3,1)",
+            transitionDelay: `${delay + i * stagger}ms`,
+            willChange: "transform, opacity",
+          }}
         >
-          <motion.span
-            variants={word}
-            style={{ display: "inline-block", transformOrigin: "bottom" }}
-          >
-            {w}
-            {i < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
+          {w}
+          {i < words.length - 1 ? "\u00A0" : ""}
         </span>
-      ))}
-    </Tag>
+      </span>
+    )),
   );
 }
 
