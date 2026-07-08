@@ -1,7 +1,59 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 import { Link } from "@tanstack/react-router";
+import { motion, useInView } from "motion/react";
 import { useReveal, useMagnetic } from "./interactions";
 import { cn } from "@/lib/utils";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Splits a headline into words that rise + fade + rotateX into place when the
+ * element scrolls into view.
+ */
+export function WordReveal({
+  text,
+  className,
+  delay = 0,
+  stagger = 0.06,
+  el = "h1",
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  stagger?: number;
+  el?: "h1" | "h2" | "p" | "span";
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const words = text.split(" ");
+  const Tag = motion[el] as typeof motion.h1;
+
+  return (
+    <Tag ref={ref as never} className={className} style={{ perspective: 800 }}>
+      {words.map((word, i) => (
+        <span
+          key={`${word}-${i}`}
+          style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top" }}
+        >
+          <motion.span
+            style={{ display: "inline-block", transformOrigin: "bottom" }}
+            initial={{ y: "110%", opacity: 0, rotateX: 55 }}
+            animate={inView ? { y: "0%", opacity: 1, rotateX: 0 } : undefined}
+            transition={{ duration: 1, ease: EASE, delay: delay + i * stagger }}
+          >
+            {word}
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/** A thin divider with an animated gradient sheen. */
+export function GradientDivider({ className }: { className?: string }) {
+  return <div className={cn("flux-divider", className)} aria-hidden="true" />;
+}
 
 export function Reveal({
   children,
