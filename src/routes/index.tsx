@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Sparkles, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { LiquidBackground } from "@/components/flux/LiquidBackground";
-import { HeroArtifact } from "@/components/flux/HeroArtifact";
+import { FluxHero } from "@/components/flux/FluxHero";
 import { FluxCursor } from "@/components/flux/FluxCursor";
 import { FluxNav } from "@/components/flux/FluxNav";
 import { Reveal, MagneticLink, WordReveal, GradientDivider } from "@/components/flux/ui";
-import { CountUp } from "@/components/flux/CountUp";
 import { ProcessTrack, type Step } from "@/components/flux/ProcessTrack";
 import { PricingCard, type Tier } from "@/components/flux/PricingCard";
 
@@ -118,85 +117,7 @@ function Index() {
       <div className="flux-grain" aria-hidden="true" />
       <FluxNav />
 
-      {/* HERO — asymmetric, artifact behind the type */}
-      <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-28">
-        <LiquidBackground />
-        <HeroArtifact className="opacity-90" />
-        <div className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_80%_at_70%_-10%,transparent,var(--background)_78%)]" />
-
-        <div className="relative mx-auto w-full max-w-6xl">
-          <div className="grid items-end gap-12 lg:grid-cols-[1.35fr_0.65fr]">
-            <div>
-              <Reveal>
-                <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card/40 px-4 py-2 text-xs tracking-wide text-muted-foreground backdrop-blur-md">
-                  <Sparkles className="h-3.5 w-3.5 text-flux" />
-                  Free concept. No deposit. No obligation.
-                </div>
-              </Reveal>
-
-              <WordReveal
-                el="h1"
-                text="No business should gamble on a website."
-                className="max-w-4xl text-5xl leading-[0.96] text-foreground sm:text-6xl md:text-7xl lg:text-[5rem]"
-              />
-
-              <Reveal delay={180}>
-                <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                  Most agencies ask for a deposit before you've seen a thing. We do the opposite.
-                  See your future website first — a real, custom concept — and pay only when you
-                  decide it's worth building.
-                </p>
-              </Reveal>
-
-              <Reveal delay={260}>
-                <div className="mt-11 flex flex-wrap items-center gap-4">
-                  <MagneticLink to="/start" search={{ package: "premium" }}>
-                    See your concept <ArrowUpRight className="h-4 w-4" />
-                  </MagneticLink>
-                  <a
-                    href="#trust"
-                    className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    How it works →
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Off-center stat column */}
-            <Reveal delay={340} className="lg:pb-4">
-              <div className="grid grid-cols-3 gap-6 border-t border-border pt-8 lg:grid-cols-1 lg:gap-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                {[
-                  {
-                    k: <CountUp to={100} suffix="%" className="text-flux-gradient" />,
-                    v: "Custom, never templated",
-                  },
-                  {
-                    k: <CountUp to={0} prefix="$" className="text-flux-gradient" />,
-                    v: "To see your concept",
-                  },
-                  {
-                    k: (
-                      <span className="inline-flex items-baseline">
-                        <CountUp to={1} className="text-flux-gradient" />
-                        <span className="text-flux-gradient">–</span>
-                        <CountUp to={2} className="text-flux-gradient" />
-                        <span className="text-flux-gradient">wk</span>
-                      </span>
-                    ),
-                    v: "To first direction",
-                  },
-                ].map((s, i) => (
-                  <div key={i}>
-                    <div className="text-3xl font-semibold md:text-4xl">{s.k}</div>
-                    <div className="mt-1 text-xs leading-snug text-muted-foreground">{s.v}</div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <FluxHero />
 
       {/* ETHOS — asymmetric */}
       <section id="ethos" className="relative px-6 py-32">

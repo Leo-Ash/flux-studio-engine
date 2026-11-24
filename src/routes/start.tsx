@@ -1,14 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CalendarClock,
-  Loader2,
-  PartyPopper,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CalendarClock, Loader2, PartyPopper } from "lucide-react";
 import { z } from "zod";
 import { LiquidBackground } from "@/components/flux/LiquidBackground";
 import { Reveal, MagneticButton } from "@/components/flux/ui";
@@ -33,6 +26,13 @@ export const Route = createFileRoute("/start")({
           "Tell us about your business and claim your complimentary custom homepage concept from Flux Studios.",
       },
       { name: "robots", content: "noindex" },
+      { property: "og:title", content: "Start Your Project — Flux Studios" },
+      {
+        property: "og:description",
+        content: "Request your complimentary custom homepage concept from Flux Studios.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: StartPage,
@@ -144,9 +144,7 @@ function StartPage() {
       const res = await runSubmit({ data: payload });
       setLeadId(res.id);
     } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "Something went wrong. Please try again.",
-      );
+      setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -212,10 +210,7 @@ function StartPage() {
         <div className="flex flex-1 flex-col justify-center py-10">
           <Reveal key={step}>
             {step === 0 && (
-              <StepShell
-                eyebrow="Business identity"
-                title="Let's start with the essentials."
-              >
+              <StepShell eyebrow="Business identity" title="Let's start with the essentials.">
                 <Field label="Business name" required>
                   <TextInput
                     value={form.business_name}
@@ -413,10 +408,7 @@ function StartPage() {
             )}
 
             {step === 4 && (
-              <StepShell
-                eyebrow="Anything else"
-                title="Final thoughts before we begin."
-              >
+              <StepShell eyebrow="Anything else" title="Final thoughts before we begin.">
                 <Field label="Additional notes">
                   <TextArea
                     rows={6}
@@ -506,9 +498,9 @@ function Confirmation({
               Your request is in.
             </h1>
             <p className="mx-auto mt-5 max-w-lg text-muted-foreground">
-              Thank you, {form.contact_name.split(" ")[0] || "there"}. We've received
-              your details and our team is already reviewing them. A confirmation is on
-              its way to <span className="text-foreground">{form.email}</span>.
+              Thank you, {form.contact_name.split(" ")[0] || "there"}. We've received your details
+              and our team is already reviewing them. A confirmation is on its way to{" "}
+              <span className="text-foreground">{form.email}</span>.
             </p>
             <p className="mt-3 text-xs uppercase tracking-[0.25em] text-flux">
               Reference {leadId.slice(0, 8)}
@@ -538,8 +530,7 @@ function Confirmation({
               <h2 className="text-2xl text-foreground">Book your discovery call</h2>
             </div>
             <p className="mb-5 text-sm text-muted-foreground">
-              Optional, but it's the fastest way to move. Your name and email are
-              pre-filled below.
+              Optional, but it's the fastest way to move. Your name and email are pre-filled below.
             </p>
             <div className="glass overflow-hidden rounded-3xl">
               <iframe
