@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import { useTilt } from "./interactions";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface Tier {
@@ -14,30 +14,29 @@ export interface Tier {
 }
 
 export function PricingCard({ tier }: { tier: Tier }) {
-  const ref = useTilt<HTMLDivElement>(tier.featured ? 6 : 5);
-
   return (
-    <div className="group [transform-style:preserve-3d]" ref={ref}>
+    <div className="group h-full">
       <div
         className={cn(
-          "relative flex h-full flex-col rounded-3xl p-8 transition-all duration-500",
+          "relative flex h-full flex-col rounded-md border p-7 transition-colors duration-400",
           tier.featured
-            ? "glass shadow-lift ring-1 ring-flux/30"
-            : "border border-border bg-card/40",
+            ? "border-flux/50 bg-card"
+            : "border-border bg-background",
         )}
       >
         {tier.featured && (
-          <span className="absolute right-6 top-6 rounded-full [background:var(--gradient-flux)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary-foreground">
-            Most chosen
+          <span className="absolute right-6 top-6 font-mono text-[9px] uppercase text-telemetry">
+            Signature
           </span>
         )}
 
-        <div style={{ transform: "translateZ(40px)" }}>
+        <div>
+          <p className="flux-spec-label mb-5 text-muted-foreground">FLX / {tier.id.toUpperCase()}</p>
           <h3 className="text-2xl text-foreground">{tier.name}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{tier.tagline}</p>
 
           <div className="mt-7 flex items-baseline gap-2">
-            <span className="text-4xl font-semibold tracking-tight text-flux-gradient">
+            <span className="text-3xl font-medium text-foreground">
               {tier.price}
             </span>
             <span className="text-xs text-muted-foreground">{tier.priceNote}</span>
@@ -46,28 +45,22 @@ export function PricingCard({ tier }: { tier: Tier }) {
 
         <div className="my-7 flux-hairline" />
 
-        <ul className="flex flex-1 flex-col gap-3.5" style={{ transform: "translateZ(24px)" }}>
+        <ul className="flex flex-1 flex-col">
           {tier.features.map((f) => (
-            <li key={f} className="flex items-start gap-3 text-sm text-foreground/85">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-flux" strokeWidth={2.5} />
+            <li key={f} className="flex items-start gap-3 border-b border-border/60 py-3 text-xs text-muted-foreground">
+              <Check className="mt-0.5 h-3 w-3 shrink-0 text-flux" strokeWidth={1.5} />
               <span>{f}</span>
             </li>
           ))}
         </ul>
 
-        <Link
+        <p className="mt-6 text-xs text-foreground">See it before you pay. Always.</p>
+        <Button asChild variant={tier.featured ? "default" : "outline"} className="mt-6 h-auto whitespace-normal px-4 py-3"><Link
           to="/start"
           search={{ package: tier.id } as never}
-          style={{ transform: "translateZ(50px)" }}
-          className={cn(
-            "mt-9 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-500",
-            tier.featured
-              ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)] hover:brightness-110"
-              : "border border-border text-foreground hover:border-flux/60 hover:text-flux",
-          )}
         >
-          Claim your homepage concept
-        </Link>
+          Request your concept
+        </Link></Button>
       </div>
     </div>
   );

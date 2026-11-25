@@ -3,12 +3,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, Check, CalendarClock, Loader2, PartyPopper } from "lucide-react";
 import { z } from "zod";
-import { LiquidBackground } from "@/components/flux/LiquidBackground";
+import { Button } from "@/components/ui/button";
 import { Reveal, MagneticButton } from "@/components/flux/ui";
 import { submitLead, markDiscoveryScheduled, type LeadInput } from "@/lib/leads.functions";
 import { cn } from "@/lib/utils";
 
-// TODO: replace with the studio's real Calendly scheduling link.
 const CALENDLY_URL = "https://calendly.com/leuleyob/30min";
 
 const searchSchema = z.object({
@@ -173,9 +172,7 @@ function StartPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden [background:var(--gradient-ink)]">
-      <LiquidBackground className="opacity-50" />
-      <div className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_90%_at_50%_-10%,transparent,var(--background)_80%)]" />
+    <div className="relative min-h-screen overflow-hidden bg-background">
 
       <div className="relative mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-10">
         {/* Top bar */}
@@ -186,15 +183,15 @@ function StartPage() {
           >
             <ArrowLeft className="h-4 w-4" /> Home
           </Link>
-          <span className="text-xs uppercase tracking-[0.25em] text-flux">
-            Step {step + 1} / {STEPS.length}
+          <span className="font-mono text-xs text-muted-foreground">
+            {String(step + 1).padStart(2, "0")} // {String(STEPS.length).padStart(2, "0")}
           </span>
         </div>
 
         {/* Progress */}
         <div className="mt-6 h-[3px] w-full overflow-hidden rounded-full bg-border">
           <div
-            className="h-full rounded-full [background:var(--gradient-flux)] transition-[width] duration-700 ease-out"
+            className="h-full rounded-full bg-primary transition-[width] duration-400 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -292,14 +289,14 @@ function StartPage() {
                 <Field label="Selected engagement">
                   <div className="grid gap-3 sm:grid-cols-3">
                     {(["standard", "premium", "custom"] as const).map((p) => (
-                      <button
+                      <Button variant="ghost"
                         key={p}
                         type="button"
                         onClick={() => set("selected_package", p)}
                         className={cn(
-                          "rounded-2xl border p-4 text-left capitalize transition-all duration-300",
+                          "rounded-md border p-4 text-left capitalize transition-all duration-300",
                           form.selected_package === p
-                            ? "border-flux/60 bg-card/70 shadow-flux"
+                            ? "border-flux/60 bg-card/70 "
                             : "border-border bg-card/30 hover:border-flux/30",
                         )}
                       >
@@ -307,7 +304,7 @@ function StartPage() {
                         {form.selected_package === p && (
                           <Check className="mt-2 h-4 w-4 text-flux" />
                         )}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </Field>
@@ -323,7 +320,7 @@ function StartPage() {
 
             {step === 3 && (
               <StepShell eyebrow="Timeline" title="When do you need this?">
-                <div className="flex items-center justify-between rounded-2xl border border-border bg-card/30 p-5">
+                <div className="flex items-center justify-between rounded-md border border-border bg-card/30 p-5">
                   <div>
                     <div className="text-sm font-semibold text-foreground">
                       I don't have a fixed deadline
@@ -351,19 +348,19 @@ function StartPage() {
                             ["2m", "Within 2 months"],
                           ] as const
                         ).map(([val, label]) => (
-                          <button
+                          <Button variant="ghost"
                             key={val}
                             type="button"
                             onClick={() => set("timeframe", val)}
                             className={cn(
-                              "rounded-xl border px-3 py-3 text-xs font-medium transition-all duration-300",
+                              "rounded-md border px-3 py-3 text-xs font-medium transition-all duration-300",
                               form.timeframe === val
                                 ? "border-flux/60 bg-card/70 text-foreground"
                                 : "border-border bg-card/30 text-muted-foreground hover:border-flux/30",
                             )}
                           >
                             {label}
-                          </button>
+                          </Button>
                         ))}
                       </div>
                     </Field>
@@ -373,7 +370,7 @@ function StartPage() {
                         value={form.deadline_date}
                         min={new Date().toISOString().slice(0, 10)}
                         onChange={(e) => set("deadline_date", e.target.value)}
-                        className="w-full rounded-xl border border-input bg-card/40 px-4 py-3.5 text-sm text-foreground outline-none transition-colors focus:border-flux/60 [color-scheme:dark]"
+                        className="w-full rounded-md border border-input bg-card/40 px-4 py-3.5 text-sm text-foreground outline-none transition-colors focus:border-ring focus:ring-1 focus:ring-ring [color-scheme:dark]"
                       />
                     </Field>
                   </div>
@@ -388,19 +385,19 @@ function StartPage() {
                         ["high", "High"],
                       ] as const
                     ).map(([val, label]) => (
-                      <button
+                      <Button variant="ghost"
                         key={val}
                         type="button"
                         onClick={() => set("urgency_level", val)}
                         className={cn(
-                          "rounded-xl border px-3 py-3 text-sm font-medium transition-all duration-300",
+                          "rounded-md border px-3 py-3 text-sm font-medium transition-all duration-300",
                           form.urgency_level === val
                             ? "border-flux/60 bg-card/70 text-foreground"
                             : "border-border bg-card/30 text-muted-foreground hover:border-flux/30",
                         )}
                       >
                         {label}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </Field>
@@ -418,7 +415,7 @@ function StartPage() {
                   />
                 </Field>
                 {error && (
-                  <p className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive-foreground">
+                  <p className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive-foreground">
                     {error}
                   </p>
                 )}
@@ -429,14 +426,14 @@ function StartPage() {
 
         {/* Nav buttons */}
         <div className="flex items-center justify-between gap-4 border-t border-border pt-6">
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0 || submitting}
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground disabled:opacity-0"
           >
             <ArrowLeft className="h-4 w-4" /> Back
-          </button>
+          </Button>
 
           {step < STEPS.length - 1 ? (
             <MagneticButton
@@ -484,14 +481,12 @@ function Confirmation({
   )}&hide_gdpr_banner=1&background_color=1a1d24&text_color=f2f2f2&primary_color=57c7e3`;
 
   return (
-    <div className="relative min-h-screen overflow-hidden [background:var(--gradient-ink)]">
-      <LiquidBackground className="opacity-60" />
-      <div className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_90%_at_50%_-10%,transparent,var(--background)_80%)]" />
+    <div className="relative min-h-screen overflow-hidden bg-background">
 
       <div className="relative mx-auto max-w-3xl px-6 py-16">
         <Reveal>
           <div className="text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full [background:var(--gradient-flux)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary">
               <PartyPopper className="h-7 w-7 text-primary-foreground" />
             </div>
             <h1 className="mt-8 text-4xl leading-tight text-foreground md:text-5xl">
@@ -515,7 +510,7 @@ function Confirmation({
               ["We design", "A complimentary custom homepage concept."],
               ["You decide", "Proceed only if you love the direction."],
             ].map(([t, d]) => (
-              <div key={t} className="rounded-2xl border border-border bg-card/30 p-5">
+              <div key={t} className="rounded-md border border-border bg-card/30 p-5">
                 <div className="text-sm font-semibold text-foreground">{t}</div>
                 <div className="mt-1.5 text-sm text-muted-foreground">{d}</div>
               </div>
@@ -532,7 +527,7 @@ function Confirmation({
             <p className="mb-5 text-sm text-muted-foreground">
               Optional, but it's the fastest way to move. Your name and email are pre-filled below.
             </p>
-            <div className="glass overflow-hidden rounded-3xl">
+            <div className="glass overflow-hidden rounded-md">
               <iframe
                 title="Schedule a discovery call"
                 src={calendlySrc}
@@ -551,12 +546,12 @@ function Confirmation({
                   "I've booked my call"
                 )}
               </MagneticButton>
-              <button
+              <Button variant="ghost"
                 onClick={onHome}
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 Back to home →
-              </button>
+              </Button>
             </div>
           </div>
         </Reveal>
@@ -622,7 +617,7 @@ function TextInput({
       value={value}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-xl border border-input bg-card/40 px-4 py-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-flux/60"
+      className="w-full rounded-md border border-input bg-card/40 px-4 py-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-ring focus:ring-1 focus:ring-ring"
     />
   );
 }
@@ -644,7 +639,7 @@ function TextArea({
       rows={rows}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full resize-none rounded-xl border border-input bg-card/40 px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-flux/60"
+      className="w-full resize-none rounded-md border border-input bg-card/40 px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-ring focus:ring-1 focus:ring-ring"
     />
   );
 }
@@ -659,15 +654,15 @@ function Toggle({
   label: string;
 }) {
   return (
-    <button
+    <Button variant="ghost"
       type="button"
       role="switch"
       aria-checked={on}
       aria-label={label}
       onClick={() => onChange(!on)}
       className={cn(
-        "relative h-7 w-12 shrink-0 rounded-full border transition-colors duration-300",
-        on ? "border-flux/60 [background:var(--gradient-flux)]" : "border-border bg-muted",
+        "relative h-7 w-12 shrink-0 rounded-full border p-0 transition-colors duration-300",
+        on ? "border-flux/60 bg-primary" : "border-border bg-muted",
       )}
     >
       <span
@@ -676,6 +671,6 @@ function Toggle({
           on ? "left-[calc(100%-1.4rem)]" : "left-0.5",
         )}
       />
-    </button>
+    </Button>
   );
 }

@@ -15,3 +15,9 @@
 
 - Keep the owner-supplied React Bits JavaScript/CSS sources in `src/components/react-bits`, with typed declarations and a dedicated Flux hero wrapper; this preserves their effects without a paid registry dependency.
 - Resolve shader palettes from semantic CSS tokens, and keep effect initialization in React effects; this supports theme colors without browser access during server rendering.
+
+## Presentation effects
+
+- Keep supplied GlassSurface and GooeyNav sources and typed declarations alongside the other React Bits effects; local sources avoid license-dependent installation.
+- Use the Flux navigation wrapper to convert semantic colors into shader RGB after hydration; this keeps the navigation SSR-safe and theme-adherent.
+- Keep the architectural blueprint as an interactive client-side presentation, not a live telemetry panel; measured performance must never be inferred from illustrative drawings.

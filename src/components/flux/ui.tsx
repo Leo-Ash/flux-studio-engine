@@ -1,6 +1,7 @@
 import { type ReactNode, createElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { useReveal, useMagnetic } from "./interactions";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -45,7 +46,7 @@ export function WordReveal({
             transform: shown ? "translateY(0) rotateX(0)" : "translateY(110%) rotateX(50deg)",
             opacity: shown ? 1 : 0,
             transition:
-              "transform 1s cubic-bezier(0.16,1,0.3,1), opacity 1s cubic-bezier(0.16,1,0.3,1)",
+              "transform .4s cubic-bezier(0.16,1,0.3,1), opacity .4s cubic-bezier(0.16,1,0.3,1)",
             transitionDelay: `${delay + i * stagger}ms`,
             willChange: "transform, opacity",
           }}
@@ -101,20 +102,20 @@ export function MagneticLink({
 }) {
   const ref = useMagnetic<HTMLAnchorElement>();
   const base =
-    "liquid-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[color,box-shadow] duration-500 will-change-transform";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md px-7 py-3.5 text-sm font-semibold tracking-wide transition-[color,box-shadow] duration-400 will-change-transform";
   const styles =
     variant === "primary"
-      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)]"
-      : "border border-border text-foreground hover:text-primary-foreground";
+      ? "bg-primary text-primary-foreground hover:bg-primary/90"
+      : "border border-border text-foreground hover:bg-secondary";
   return (
-    <Link
+    <Button asChild variant={variant === "primary" ? "default" : "outline"} className={cn(base, styles, className)}><Link
       to={to}
       search={search as never}
       ref={ref as never}
       className={cn(base, styles, className)}
     >
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </Link>
+    </Link></Button>
   );
 }
 
@@ -135,13 +136,14 @@ export function MagneticButton({
 }) {
   const ref = useMagnetic<HTMLButtonElement>();
   const base =
-    "liquid-btn group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-4 text-sm font-semibold tracking-wide transition-[color,box-shadow,opacity] duration-500 will-change-transform disabled:cursor-not-allowed disabled:opacity-50";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md px-7 py-3.5 text-sm font-semibold tracking-wide transition-[color,box-shadow,opacity] duration-400 will-change-transform disabled:cursor-not-allowed disabled:opacity-50";
   const styles =
     variant === "primary"
-      ? "text-primary-foreground shadow-flux [background:var(--gradient-flux)]"
-      : "border border-border text-foreground hover:text-primary-foreground";
+      ? "bg-primary text-primary-foreground hover:bg-primary/90"
+      : "border border-border text-foreground hover:bg-secondary";
   return (
-    <button
+    <Button
+      variant={variant === "primary" ? "default" : "outline"}
       ref={ref}
       type={type}
       onClick={onClick}
@@ -149,6 +151,6 @@ export function MagneticButton({
       className={cn(base, styles, className)}
     >
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </button>
+    </Button>
   );
 }

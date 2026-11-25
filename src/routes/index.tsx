@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
-import { LiquidBackground } from "@/components/flux/LiquidBackground";
+import { ArrowUpRight } from "lucide-react";
+import { Blueprint } from "@/components/flux/Blueprint";
 import { FluxHero } from "@/components/flux/FluxHero";
-import { FluxCursor } from "@/components/flux/FluxCursor";
 import { FluxNav } from "@/components/flux/FluxNav";
-import { Reveal, MagneticLink, WordReveal, GradientDivider } from "@/components/flux/ui";
+import { Reveal, MagneticLink, GradientDivider } from "@/components/flux/ui";
 import { ProcessTrack, type Step } from "@/components/flux/ProcessTrack";
 import { PricingCard, type Tier } from "@/components/flux/PricingCard";
 
@@ -112,18 +111,18 @@ const steps: Step[] = [
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-x-clip [background:var(--gradient-ink)]">
-      <FluxCursor />
+    <div id="home" className="relative min-h-screen overflow-x-clip bg-background">
+      
       <div className="flux-grain" aria-hidden="true" />
       <FluxNav />
 
       <FluxHero />
 
       {/* ETHOS — asymmetric */}
-      <section id="ethos" className="relative px-6 py-32">
+      <section id="ethos" className="relative border-t border-border px-6 py-20 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <Reveal>
-            <p className="text-sm uppercase tracking-[0.3em] text-flux">The belief</p>
+            <p className="flux-spec-label text-muted-foreground">The belief</p>
             <h2 className="mt-6 text-4xl leading-tight text-foreground md:text-5xl">
               Trust should be earned first.
             </h2>
@@ -146,7 +145,7 @@ function Index() {
                   ["Speed", "Fast to load, fast to launch."],
                   ["Value", "Design that pays for itself."],
                 ].map(([t, d]) => (
-                  <div key={t} className="glass rounded-2xl p-5">
+                  <div key={t} className="border-t border-border pt-5">
                     <div className="text-sm font-semibold text-foreground">{t}</div>
                     <div className="mt-1.5 text-sm text-muted-foreground">{d}</div>
                   </div>
@@ -161,9 +160,10 @@ function Index() {
       <section id="process" className="relative">
         <div className="mx-auto max-w-6xl px-6 pt-24">
           <Reveal>
-            <p className="text-sm uppercase tracking-[0.3em] text-flux">How it works</p>
+            <p className="flux-spec-label text-muted-foreground">How it works</p>
             <h2 className="mt-6 max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">
-              A studio pipeline, made reassuring.
+              A considered process.
+                A confident beginning.
             </h2>
           </Reveal>
         </div>
@@ -172,43 +172,21 @@ function Index() {
         </div>
       </section>
 
-      {/* TRUST STATEMENT — full-bleed, breaks the rhythm */}
-      <section id="trust" className="relative overflow-hidden px-6 py-36">
-        <LiquidBackground className="opacity-50" />
-        <div className="relative mx-auto max-w-4xl text-center">
-          <Reveal>
-            <ShieldCheck className="mx-auto h-9 w-9 text-flux" />
-          </Reveal>
-          <WordReveal
-            el="h2"
-            text="See your future website before you spend a dollar."
-            className="mx-auto mt-8 max-w-3xl text-4xl leading-[1.05] text-foreground md:text-6xl"
-          />
-          <Reveal delay={200}>
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Exceptional work should earn your confidence, not your deposit. Every project begins
-              with a free consultation and a personalized website demonstration. If you don't love
-              the direction, you pay nothing. If you do, we'll refine every detail, launch it
-              professionally, and help your business make the best possible first impression online.
-            </p>
-          </Reveal>
-          <Reveal delay={300}>
-            <div className="mt-10 flex justify-center">
-              <MagneticLink to="/start" search={{ package: "premium" }}>
-                Start free <ArrowUpRight className="h-4 w-4" />
-              </MagneticLink>
-            </div>
-          </Reveal>
+      <Blueprint />
+
+      <section id="trust" className="border-b border-border px-6 py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-20">
+          <Reveal><p className="flux-spec-label mb-6 text-telemetry">Confidence, not a deposit.</p><h2 className="text-4xl leading-tight text-foreground md:text-5xl">See your future website before you spend a dollar.</h2></Reveal>
+          <Reveal delay={100}><p className="text-base leading-relaxed text-muted-foreground">A conversation first. Then an original homepage concept, designed around your business. Explore it. Share it. Take your time. If the direction isn't right, you pay nothing.</p><p className="mt-5 text-base leading-relaxed text-foreground">Only when you love it do we refine every detail and build the complete experience.</p><div className="mt-8"><MagneticLink to="/start" search={{ package: "premium" }} variant="ghost">Let's begin <ArrowUpRight className="h-4 w-4" /></MagneticLink></div></Reveal>
         </div>
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className="relative px-6 py-32">
-        <LiquidBackground className="opacity-60" />
+      <section id="pricing" className="relative border-t border-border px-6 py-20 md:py-24">
         <div className="relative mx-auto max-w-6xl">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="text-sm uppercase tracking-[0.3em] text-flux">Engagements</p>
+              <p className="flux-spec-label text-muted-foreground">Engagements</p>
               <h2 className="mt-6 text-4xl leading-tight text-foreground md:text-5xl">
                 Choose a starting point.
               </h2>
@@ -229,37 +207,18 @@ function Index() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative px-6 pb-32">
-        <Reveal>
-          <div className="glass relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] px-8 py-20 text-center">
-            <LiquidBackground className="opacity-70" />
-            <div className="relative">
-              <h2 className="mx-auto max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">
-                See your business, reimagined.
-              </h2>
-              <p className="mx-auto mt-5 max-w-lg text-muted-foreground">
-                Request your free custom homepage concept today. No payment, no obligation — just a
-                direction worth building.
-              </p>
-              <div className="mt-10 flex justify-center">
-                <MagneticLink to="/start" search={{ package: "premium" }}>
-                  Start your free concept <ArrowUpRight className="h-4 w-4" />
-                </MagneticLink>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+      <section className="border-t border-border px-6 py-20 md:py-28">
+        <Reveal><div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div><p className="flux-spec-label mb-6 text-telemetry">A good place to start.</p><h2 className="max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">Your business deserves<br /><span className="italic">a better first impression.</span></h2><p className="mt-6 text-sm text-muted-foreground">Your custom concept is on us. The next move is yours.</p></div>
+          <MagneticLink to="/start" search={{ package: "premium" }}>Start your free concept <ArrowUpRight className="h-4 w-4" /></MagneticLink>
+        </div></Reveal>
       </section>
 
       {/* FOOTER */}
       <footer className="border-t border-border px-6 py-14">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full [background:var(--gradient-flux)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-background" />
-            </span>
-            <span className="text-sm font-semibold tracking-[0.2em]">FLUX STUDIOS</span>
+                        <span className="text-sm font-semibold">FLUX STUDIOS</span>
           </div>
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Flux Studios. Earn trust first.

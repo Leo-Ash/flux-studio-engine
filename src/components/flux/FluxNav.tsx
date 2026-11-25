@@ -1,50 +1,64 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import GlassSurface from "@/components/react-bits/GlassSurface";
+import GooeyNav from "@/components/react-bits/GooeyNav";
+import { Button } from "@/components/ui/button";
+
+const items = [{label: 'Home', href: '/#home'}, {label: 'Ethos', href: '/#ethos'}, {label: 'Process', href: '/#process'}, {label: 'Pricing', href: '/#pricing'}];
 
 export function FluxNav() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [pillColor, setPillColor] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const canvas = document.createElement('canvas');
+    canvas.width = 1; canvas.height = 1;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim();
+    context.fillRect(0, 0, 1, 1);
+    const pixel = context.getImageData(0, 0, 1, 1).data;
+    setPillColor(`rgb(${pixel[0]}, ${pixel[1]}, ${pixel[2]})`);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      let index = 0;
+      items.forEach((item, i) => {
+        const section = document.getElementById(item.href.split('#')[1] ?? 'home');
+        if (section && section.getBoundingClientRect().top < window.innerHeight * 0.4) index = i;
+      });
+      setActive(index);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      <nav
-        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full px-5 py-3 transition-all duration-700 ${
-          scrolled ? "glass" : "border border-transparent"
-        }`}
-      >
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-4">
+      <GlassSurface width="100%" height={58} borderRadius={30} distortionScale={scrolled ? -65 : -35} displace={1} greenOffset={0} blueOffset={0} backgroundOpacity={0.12} className="pointer-events-auto max-w-5xl">
+      <div className="flex w-full items-center justify-between gap-4 px-5">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="relative flex h-7 w-7 items-center justify-center rounded-full [background:var(--gradient-flux)]">
-            <span className="h-2 w-2 rounded-full bg-background" />
-          </span>
-          <span className="text-sm font-semibold tracking-[0.2em] text-foreground">FLUX</span>
+          <span className="text-base font-semibold text-foreground">FluX<span className="ml-1 text-telemetry">.</span></span>
         </Link>
 
-        <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          <a href="/#ethos" className="transition-colors hover:text-foreground">
-            Ethos
-          </a>
-          <a href="/#process" className="transition-colors hover:text-foreground">
-            Process
-          </a>
-          <a href="/#pricing" className="transition-colors hover:text-foreground">
-            Pricing
-          </a>
+        <div className="hidden md:block">
+          <GooeyNav items={items} activeIndex={active} onChange={setActive} color={pillColor} activeTextColor="var(--background)" frame={false} size="sm" particleCount={6} spread={4} animationTime={400} timeVariance={0} wobble={0.1} gooeyness={0.4} />
         </div>
-
-        <Link
+        <div className="flex items-center gap-3"><Button asChild variant="ghost" className="h-8 px-0 text-xs hover:bg-transparent hover:text-flux"><Link
           to="/start"
           search={{ package: "premium" } as never}
-          className="rounded-full border border-border px-5 py-2 text-xs font-semibold tracking-wide text-foreground transition-colors hover:border-flux/60 hover:text-flux"
         >
-          Start a project
-        </Link>
-      </nav>
+          Start a project <ArrowUpRight className="size-3.5" />
+        </Link></Button><Button variant="ghost" size="icon" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="md:hidden">{open ? <X /> : <Menu />}</Button></div>
+      </div>
+      </GlassSurface>
+      {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="pointer-events-auto mt-2 flex w-full max-w-5xl flex-col rounded-lg border border-border bg-card p-3 md:hidden">{items.map(item => <a key={item.label} href={item.href} onClick={() => setOpen(false)} className="px-4 py-3 text-sm text-foreground hover:bg-secondary">{item.label}</a>)}</nav>}
     </header>
   );
 }

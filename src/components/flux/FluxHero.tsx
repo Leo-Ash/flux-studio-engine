@@ -13,10 +13,10 @@ export function FluxHero() {
       <div className="flux-hero-strands absolute inset-0" aria-hidden="true">
         <Strands
           glass={false}
-          speed={reduce ? 0 : 0.55}
-          energy={0.7}
-          waviness={1.1}
-          glow={0.7}
+          speed={reduce ? 0 : 0.2}
+          energy={0.3}
+          waviness={0.5}
+          glow={0.05}
           interactive={fine && !reduce}
           clickPulse={fine && !reduce}
           intro={!reduce}
@@ -24,6 +24,7 @@ export function FluxHero() {
         />
       </div>
       <div className="relative mx-auto flex w-full max-w-6xl flex-col">
+        <p className="flux-spec-label mb-7 flex items-center gap-3 text-muted-foreground"><span className="h-1.5 w-1.5 bg-telemetry" />INDEPENDENT STUDIO / DESIGN + ENGINEERING</p>
         <h1 className="flux-hero-wordmark text-foreground">
           <span className="sr-only">Flux Studios</span>
           <span className="block h-full font-sans" aria-hidden="true">
@@ -33,14 +34,14 @@ export function FluxHero() {
               fontSize={210}
               letterSpacing={0}
               align="left"
-              accentColor="var(--flux)"
+              accentColor="var(--foreground)"
               reveal={reduce ? "off" : "letter"}
               dashLength={4}
               dashGap={2}
-              specks={fine && !reduce ? 15 : 0}
+              specks={0}
               intro="none"
               clickKick={fine && !reduce}
-              draggable={fine && !reduce}
+              draggable={false}
               sweep={fine && !reduce}
               guides={false}
               labels={false}
@@ -69,8 +70,8 @@ export function FluxHero() {
             </a>
           </div>
         </div>
-        <p className="mt-10 border-t border-border pt-5 text-sm text-muted-foreground">
-          Independent design & development studio
+        <p className="flux-spec-label mt-10 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-muted-foreground">
+          <span>Thoughtfully designed. Precisely built.</span><span>GLOBAL EDGE / REACT 19</span>
         </p>
       </div>
     </section>

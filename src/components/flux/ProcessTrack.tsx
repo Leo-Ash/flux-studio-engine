@@ -20,10 +20,11 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
     const wrap = wrapRef.current;
     const track = trackRef.current;
     if (!wrap || !track) return;
-    if (window.matchMedia("(max-width: 767px)").matches) return;
+    if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) return;
 
     let raf = 0;
     const update = () => {
+      raf = 0;
       const rect = wrap.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
@@ -44,16 +45,18 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
         card.style.transform = `perspective(1200px) rotateY(${rotY}deg)`;
         card.style.opacity = String(op);
       }
-      raf = requestAnimationFrame(update);
     };
-    raf = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(raf);
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
   }, []);
 
   return (
     <>
       {/* Desktop pinned track */}
-      <div ref={wrapRef} className="relative hidden h-[340vh] md:block">
+      <div ref={wrapRef} className="relative process-desktop hidden h-[240vh] md:block">
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">
           <div
             ref={trackRef}
@@ -66,9 +69,9 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                className="glass relative flex h-[62vh] w-[70vw] shrink-0 flex-col justify-between rounded-[2rem] p-10 will-change-transform lg:w-[40vw]"
+                className="relative flex h-[52vh] min-h-[360px] w-[70vw] shrink-0 flex-col justify-between rounded-md border border-border bg-card p-8 will-change-transform lg:w-[40vw]"
               >
-                <div className="text-8xl font-semibold leading-none text-flux-gradient opacity-90">
+                <div className="font-mono text-6xl font-normal leading-none text-flux/70">
                   {s.n}
                 </div>
                 <div>
@@ -84,10 +87,10 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
       </div>
 
       {/* Mobile vertical stack */}
-      <div className="grid gap-4 px-6 md:hidden">
+      <div className="process-mobile grid gap-0 px-6 md:hidden">
         {steps.map((s) => (
-          <div key={s.n} className="glass rounded-3xl p-7">
-            <div className="text-sm font-semibold tracking-[0.2em] text-flux">{s.n}</div>
+          <div key={s.n} className="border-t border-border py-7">
+            <div className="font-mono text-xs text-telemetry">{s.n}</div>
             <h3 className="mt-4 text-2xl text-foreground">{s.t}</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">{s.d}</p>
           </div>
