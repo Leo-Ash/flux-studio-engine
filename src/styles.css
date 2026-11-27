@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@import "./components/react-bits/OptionWheel.css";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -273,3 +274,26 @@
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+.process-spotlight { position:absolute; left:50%; top:50%; width:52vw; height:62vh; transform:translate(-50%,-50%); border-radius:9999px; background:radial-gradient(circle, color-mix(in oklab, var(--flux) 24%, transparent), transparent 68%); filter:blur(40px); pointer-events:none; }
+.process-card { box-shadow:0 0 calc(var(--focus,0) * 70px) color-mix(in oklab, var(--flux) calc(var(--focus,0) * 28%), transparent); border-color:color-mix(in oklab, var(--flux) calc(var(--focus,0) * 55%), var(--border)); }
+.process-progress { position:absolute; bottom:8vh; left:6vw; right:6vw; height:1px; background:var(--border); }
+.process-progress span { display:block; height:100%; width:calc(var(--process-progress,0) * 100%); background:var(--flux); }
+.blueprint-desk { aspect-ratio:1000/520; transform:translateY(calc((0.5 - var(--draft-progress,.5)) * 36px)); }
+.blueprint-sheet rect, .blueprint-construct, .blueprint-draw, .blueprint-dimension, .blueprint-protractor, .blueprint-ruler { fill:none; stroke:var(--blueprint-ink); stroke-width:1.2; }
+.blueprint-construct { opacity:.25; stroke-dasharray:3 6; }
+.blueprint-draw { stroke-dasharray:1; stroke-dashoffset:calc(1 - min(1, var(--draft-progress,1) * 1.8)); }
+.blueprint-accent { fill:none; stroke:var(--telemetry); stroke-width:1.6; }
+.blueprint-protractor path { fill:color-mix(in oklab, var(--blueprint-ink) 7%, transparent); }
+.blueprint-ruler rect { fill:color-mix(in oklab, var(--blueprint-ink) 10%, transparent); }
+.blueprint-pencil { transform:translate(calc((0.5 - var(--draft-progress,.5)) * 50px), calc((var(--draft-progress,.5) - .5) * 30px)); }
+.pencil-body { fill:var(--telemetry); } .pencil-side { fill:color-mix(in oklab, var(--telemetry) 62%, var(--ink)); } .pencil-ferrule { fill:var(--blueprint-ink); } .pencil-wood { fill:color-mix(in oklab, var(--telemetry) 35%, var(--ivory)); } .pencil-lead { fill:var(--ink); }
+.eraser-top { fill:var(--ivory); } .eraser-front { fill:color-mix(in oklab, var(--ivory) 80%, var(--telemetry)); } .eraser-side { fill:color-mix(in oklab, var(--ivory) 62%, var(--ink)); }
+.blueprint-wheel { height:220px; }
+.blueprint-mobile-tab { border:1px solid var(--blueprint-line); padding:.8rem 1rem; text-align:left; color:var(--blueprint-ink); } .blueprint-mobile-tab[aria-selected="true"] { border-color:var(--telemetry); }
+.blueprint-example-card { min-height:220px; border:1px solid var(--blueprint-line); padding:1.75rem; display:flex; flex-direction:column; justify-content:center; gap:1.25rem; background:color-mix(in oklab, var(--blueprint) 70%, var(--ink)); }
+.blueprint-sample-button { align-self:flex-start; border-radius:.375rem; background:var(--blueprint-ink); color:var(--blueprint); padding:.8rem 1.1rem; font-weight:600; transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
+.blueprint-sample-button:hover { transform:translateY(-3px); box-shadow:0 12px 30px -16px var(--ink); }
+.blueprint-reveal-sample span { font-family:var(--font-display); font-size:2rem; color:var(--blueprint-ink); animation:blueprint-rise .7s cubic-bezier(.16,1,.3,1) both; }
+@keyframes blueprint-rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+.blueprint-toggle { display:inline-flex; align-self:flex-start; border:1px solid var(--blueprint-line); padding:.25rem; } .blueprint-toggle span { padding:.45rem .8rem; color:var(--blueprint-ink); } .blueprint-toggle span[data-active="true"] { background:var(--blueprint-ink); color:var(--blueprint); }
+@media (prefers-reduced-motion: reduce) { .blueprint-desk, .blueprint-pencil { transform:none; } .blueprint-draw { stroke-dashoffset:0; } }
