@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -24,14 +23,8 @@ export function PricingCard({ tier }: { tier: Tier }) {
             : "border-border bg-background",
         )}
       >
-        {tier.featured && (
-          <span className="absolute right-6 top-6 font-mono text-[9px] uppercase text-telemetry">
-            Signature
-          </span>
-        )}
 
         <div>
-          <p className="flux-spec-label mb-5 text-muted-foreground">FLX / {tier.id.toUpperCase()}</p>
           <h3 className="text-2xl text-foreground">{tier.name}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{tier.tagline}</p>
 
@@ -48,7 +41,6 @@ export function PricingCard({ tier }: { tier: Tier }) {
         <ul className="flex flex-1 flex-col">
           {tier.features.map((f) => (
             <li key={f} className="flex items-start gap-3 border-b border-border/60 py-3 text-xs text-muted-foreground">
-              <Check className="mt-0.5 h-3 w-3 shrink-0 text-flux" strokeWidth={1.5} />
               <span>{f}</span>
             </li>
           ))}

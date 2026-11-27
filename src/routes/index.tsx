@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Blueprint } from "@/components/flux/Blueprint";
 import { FluxHero } from "@/components/flux/FluxHero";
 import { FluxNav } from "@/components/flux/FluxNav";
@@ -122,8 +121,8 @@ function Index() {
       <section id="ethos" className="relative border-t border-border px-6 py-20 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <Reveal>
-            <p className="flux-spec-label text-muted-foreground">The belief</p>
-            <h2 className="mt-6 text-4xl leading-tight text-foreground md:text-5xl">
+            
+            <h2 className="text-4xl leading-tight text-foreground md:text-5xl">
               Trust should be earned first.
             </h2>
             <GradientDivider className="mt-8 max-w-[60%]" />
@@ -160,8 +159,8 @@ function Index() {
       <section id="process" className="relative">
         <div className="mx-auto max-w-6xl px-6 pt-24">
           <Reveal>
-            <p className="flux-spec-label text-muted-foreground">How it works</p>
-            <h2 className="mt-6 max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">
+            
+            <h2 className="max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">
               A considered process.
                 A confident beginning.
             </h2>
@@ -176,8 +175,8 @@ function Index() {
 
       <section id="trust" className="border-b border-border px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-20">
-          <Reveal><p className="flux-spec-label mb-6 text-telemetry">Confidence, not a deposit.</p><h2 className="text-4xl leading-tight text-foreground md:text-5xl">See your future website before you spend a dollar.</h2></Reveal>
-          <Reveal delay={100}><p className="text-base leading-relaxed text-muted-foreground">A conversation first. Then an original homepage concept, designed around your business. Explore it. Share it. Take your time. If the direction isn't right, you pay nothing.</p><p className="mt-5 text-base leading-relaxed text-foreground">Only when you love it do we refine every detail and build the complete experience.</p><div className="mt-8"><MagneticLink to="/start" search={{ package: "premium" }} variant="ghost">Let's begin <ArrowUpRight className="h-4 w-4" /></MagneticLink></div></Reveal>
+          <Reveal><h2 className="text-4xl leading-tight text-foreground md:text-5xl">See your future website before you spend a dollar.</h2></Reveal>
+          <Reveal delay={100}><p className="text-base leading-relaxed text-muted-foreground">A conversation first. Then an original homepage concept, designed around your business. Explore it. Share it. Take your time. If the direction isn't right, you pay nothing.</p><p className="mt-5 text-base leading-relaxed text-foreground">Only when you love it do we refine every detail and build the complete experience.</p><div className="mt-8"><MagneticLink to="/start" search={{ package: "premium" }} variant="ghost">Let's begin</MagneticLink></div></Reveal>
         </div>
       </section>
 
@@ -186,8 +185,8 @@ function Index() {
         <div className="relative mx-auto max-w-6xl">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="flux-spec-label text-muted-foreground">Engagements</p>
-              <h2 className="mt-6 text-4xl leading-tight text-foreground md:text-5xl">
+              
+              <h2 className="text-4xl leading-tight text-foreground md:text-5xl">
                 Choose a starting point.
               </h2>
               <p className="mt-5 text-muted-foreground">
@@ -209,8 +208,8 @@ function Index() {
 
       <section className="border-t border-border px-6 py-20 md:py-28">
         <Reveal><div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div><p className="flux-spec-label mb-6 text-telemetry">A good place to start.</p><h2 className="max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">Your business deserves<br /><span className="italic">a better first impression.</span></h2><p className="mt-6 text-sm text-muted-foreground">Your custom concept is on us. The next move is yours.</p></div>
-          <MagneticLink to="/start" search={{ package: "premium" }}>Start your free concept <ArrowUpRight className="h-4 w-4" /></MagneticLink>
+          <div><h2 className="max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">Your business deserves<br />a better first impression.</h2><p className="mt-6 text-sm text-muted-foreground">Your custom concept is on us. The next move is yours.</p></div>
+          <MagneticLink to="/start" search={{ package: "premium" }}>Start your free concept</MagneticLink>
         </div></Reveal>
       </section>
 
@@ -220,6 +219,7 @@ function Index() {
           <div className="flex items-center gap-2.5">
                         <span className="text-sm font-semibold">FLUX STUDIOS</span>
           </div>
+          <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground">Privacy policy</Link>
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Flux Studios. Earn trust first.
           </p>

@@ -21,3 +21,6 @@
 - Keep supplied GlassSurface and GooeyNav sources and typed declarations alongside the other React Bits effects; local sources avoid license-dependent installation.
 - Use the Flux navigation wrapper to convert semantic colors into shader RGB after hydration; this keeps the navigation SSR-safe and theme-adherent.
 - Keep the architectural blueprint as an interactive client-side presentation, not a live telemetry panel; measured performance must never be inferred from illustrative drawings.
+
+- Keep the supplied OptionWheel source local with declarations; use it for blueprint example selection without hijacking page scrolling.
+- Keep process illumination and drafting-tool rendering in semantic CSS tokens; use event-driven animation and static reduced-motion layouts.

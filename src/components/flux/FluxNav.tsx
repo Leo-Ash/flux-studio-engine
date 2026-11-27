@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import GlassSurface from "@/components/react-bits/GlassSurface";
 import GooeyNav from "@/components/react-bits/GooeyNav";
 import { Button } from "@/components/ui/button";
@@ -54,7 +54,7 @@ export function FluxNav() {
           to="/start"
           search={{ package: "premium" } as never}
         >
-          Start a project <ArrowUpRight className="size-3.5" />
+          Start a project
         </Link></Button><Button variant="ghost" size="icon" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="md:hidden">{open ? <X /> : <Menu />}</Button></div>
       </div>
       </GlassSurface>

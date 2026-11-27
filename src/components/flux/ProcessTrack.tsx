@@ -6,11 +6,7 @@ export interface Step {
   d: string;
 }
 
-/**
- * Desktop: a scroll-pinned horizontal track — cards slide across and rotate in
- * 3D as the section scrolls. Mobile: a clean vertical stack. Driven by a plain
- * rAF scroll loop + refs for rock-solid performance and SSR safety.
- */
+/** Desktop: pinned horizontal sequence with a focus light. Mobile: vertical stack. */
 export function ProcessTrack({ steps }: { steps: Step[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -28,22 +24,20 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
       const rect = wrap.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
-
-      // Slide the whole track from a small head offset to reveal the last card.
-      const shift = p * (track.scrollWidth - window.innerWidth + window.innerWidth * 0.12);
-      track.style.transform = `translate3d(${-shift}px,0,0)`;
-
-      // Per-card 3D lean based on horizontal position relative to viewport center.
       const vw = window.innerWidth;
+      const shift = p * (track.scrollWidth - vw + vw * 0.12);
+      track.style.transform = `translate3d(${-shift}px,0,0)`;
+      wrap.style.setProperty("--process-progress", p.toFixed(3));
+
       for (const card of cardRefs.current) {
         if (!card) continue;
         const cr = card.getBoundingClientRect();
-        const center = cr.left + cr.width / 2;
-        const rel = (center - vw / 2) / vw; // -0.5..0.5-ish
-        const rotY = Math.max(-16, Math.min(16, -rel * 26));
-        const op = Math.max(0.4, 1 - Math.abs(rel) * 0.9);
-        card.style.transform = `perspective(1200px) rotateY(${rotY}deg)`;
-        card.style.opacity = String(op);
+        const rel = (cr.left + cr.width / 2 - vw / 2) / vw;
+        const focus = Math.max(0, 1 - Math.abs(rel) * 2.2);
+        const rotY = Math.max(-14, Math.min(14, -rel * 22));
+        card.style.transform = `perspective(1400px) rotateY(${rotY}deg) scale(${(0.94 + focus * 0.06).toFixed(3)})`;
+        card.style.opacity = String(Math.max(0.35, 0.35 + focus * 0.65));
+        card.style.setProperty("--focus", focus.toFixed(3));
       }
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -55,38 +49,28 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
 
   return (
     <>
-      {/* Desktop pinned track */}
-      <div ref={wrapRef} className="relative process-desktop hidden h-[240vh] md:block">
+      <div ref={wrapRef} className="process-desktop relative hidden h-[260vh] md:block">
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-          <div
-            ref={trackRef}
-            className="flex gap-8 pl-[6vw] will-change-transform"
-            style={{ transition: "none" }}
-          >
+          <div className="process-spotlight" aria-hidden="true" />
+          <div ref={trackRef} className="relative flex gap-8 pl-[6vw] will-change-transform">
             {steps.map((s, i) => (
               <div
                 key={s.n}
-                ref={(el) => {
-                  cardRefs.current[i] = el;
-                }}
-                className="relative flex h-[52vh] min-h-[360px] w-[70vw] shrink-0 flex-col justify-between rounded-md border border-border bg-card p-8 will-change-transform lg:w-[40vw]"
+                ref={(el) => { cardRefs.current[i] = el; }}
+                className="process-card relative flex h-[52vh] min-h-[360px] w-[70vw] shrink-0 flex-col justify-between rounded-md border border-border bg-card p-8 will-change-transform lg:w-[40vw]"
               >
-                <div className="font-mono text-6xl font-normal leading-none text-flux/70">
-                  {s.n}
-                </div>
-                <div>
+                <div className="relative font-mono text-6xl leading-none text-flux">{s.n}</div>
+                <div className="relative">
                   <h3 className="text-3xl text-foreground md:text-4xl">{s.t}</h3>
-                  <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
-                    {s.d}
-                  </p>
+                  <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{s.d}</p>
                 </div>
               </div>
             ))}
           </div>
+          <div className="process-progress" aria-hidden="true"><span /></div>
         </div>
       </div>
 
-      {/* Mobile vertical stack */}
       <div className="process-mobile grid gap-0 px-6 md:hidden">
         {steps.map((s) => (
           <div key={s.n} className="border-t border-border py-7">

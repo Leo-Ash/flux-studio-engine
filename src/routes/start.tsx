@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, ArrowRight, Check, CalendarClock, Loader2, PartyPopper } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Reveal, MagneticButton } from "@/components/flux/ui";
@@ -181,7 +181,7 @@ function StartPage() {
             to="/"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4" /> Home
+            Home
           </Link>
           <span className="font-mono text-xs text-muted-foreground">
             {String(step + 1).padStart(2, "0")} // {String(STEPS.length).padStart(2, "0")}
@@ -432,7 +432,7 @@ function StartPage() {
             disabled={step === 0 || submitting}
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground disabled:opacity-0"
           >
-            <ArrowLeft className="h-4 w-4" /> Back
+            Back
           </Button>
 
           {step < STEPS.length - 1 ? (
@@ -440,7 +440,7 @@ function StartPage() {
               onClick={() => stepValid && setStep((s) => s + 1)}
               disabled={!stepValid}
             >
-              Continue <ArrowRight className="h-4 w-4" />
+              Continue
             </MagneticButton>
           ) : (
             <MagneticButton onClick={handleSubmit} disabled={submitting}>
@@ -450,7 +450,7 @@ function StartPage() {
                 </>
               ) : (
                 <>
-                  Submit request <Check className="h-4 w-4" />
+                  Submit request
                 </>
               )}
             </MagneticButton>
@@ -486,10 +486,7 @@ function Confirmation({
       <div className="relative mx-auto max-w-3xl px-6 py-16">
         <Reveal>
           <div className="text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary">
-              <PartyPopper className="h-7 w-7 text-primary-foreground" />
-            </div>
-            <h1 className="mt-8 text-4xl leading-tight text-foreground md:text-5xl">
+            <h1 className=" text-4xl leading-tight text-foreground md:text-5xl">
               Your request is in.
             </h1>
             <p className="mx-auto mt-5 max-w-lg text-muted-foreground">
@@ -521,7 +518,6 @@ function Confirmation({
         <Reveal delay={220}>
           <div className="mt-14">
             <div className="mb-5 flex items-center gap-3">
-              <CalendarClock className="h-5 w-5 text-flux" />
               <h2 className="text-2xl text-foreground">Book your discovery call</h2>
             </div>
             <p className="mb-5 text-sm text-muted-foreground">
@@ -540,7 +536,7 @@ function Confirmation({
               <MagneticButton onClick={onBooked} disabled={booked} variant="ghost">
                 {booked ? (
                   <>
-                    <Check className="h-4 w-4 text-flux" /> Call marked as booked
+                    Call marked as booked
                   </>
                 ) : (
                   "I've booked my call"
@@ -550,7 +546,7 @@ function Confirmation({
                 onClick={onHome}
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
-                Back to home →
+                Back to home
               </Button>
             </div>
           </div>
@@ -563,18 +559,16 @@ function Confirmation({
 /* ---------- field primitives ---------- */
 
 function StepShell({
-  eyebrow,
   title,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children: React.ReactNode;
 }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-[0.3em] text-flux">{eyebrow}</p>
-      <h1 className="mt-4 text-3xl leading-tight text-foreground md:text-4xl">{title}</h1>
+      <h1 className="text-3xl leading-tight text-foreground md:text-4xl">{title}</h1>
       <div className="mt-9 space-y-5">{children}</div>
     </div>
   );
