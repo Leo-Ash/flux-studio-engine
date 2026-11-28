@@ -1,9 +1,61 @@
-.glass-surface { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 85%, transparent); box-shadow: var(--shadow-glass); }
-.glass-surface__filter { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; z-index: -1; }
-.glass-surface__content { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: inherit; }
-.glass-surface--svg { backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1)); }
-.glass-surface--fallback { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.glass-surface__canvas, .glass-surface__frame, .glass-surface__sheen, .glass-surface__rim, .glass-surface__line, .glass-surface__glow { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
-.glass-surface__frame, .glass-surface__rim { box-shadow: var(--shadow-glass); }
-.glass-surface__line, .glass-surface__glow { background: var(--foreground); mask-size: 100% 100%; }
-.glass-surface:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.glass-surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  box-shadow: var(--shadow-glass);
+}
+.glass-surface__filter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.glass-surface__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+}
+.glass-surface--svg {
+  backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1));
+}
+.glass-surface--fallback {
+  backdrop-filter: blur(16px);
+}
+.glass-surface__canvas,
+.glass-surface__frame,
+.glass-surface__sheen,
+.glass-surface__rim,
+.glass-surface__line,
+.glass-surface__glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass-surface__frame,
+.glass-surface__rim {
+  box-shadow: var(--shadow-glass);
+}
+.glass-surface__line,
+.glass-surface__glow {
+  background: var(--foreground);
+  mask-size: 100% 100%;
+}
+.glass-surface:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

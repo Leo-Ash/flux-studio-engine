@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
+import LatticeLoader from "@/components/react-bits/LatticeLoader";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Reveal, MagneticButton } from "@/components/flux/ui";
@@ -82,6 +83,27 @@ function StartPage() {
   const [error, setError] = useState<string | null>(null);
   const [leadId, setLeadId] = useState<string | null>(null);
   const [booked, setBooked] = useState(false);
+  const [transitioning, setTransitioning] = useState(true);
+  const [transitionLabel, setTransitionLabel] = useState("Starting your project");
+  const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    transitionTimer.current = setTimeout(() => setTransitioning(false), 450);
+    return () => {
+      if (transitionTimer.current) clearTimeout(transitionTimer.current);
+    };
+  }, []);
+
+  function continueStep() {
+    if (!stepValid || transitioning || submitting) return;
+    setTransitionLabel("Next");
+    setTransitioning(true);
+    transitionTimer.current = setTimeout(() => {
+      setStep((current) => Math.min(STEPS.length - 1, current + 1));
+      setTransitioning(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }, 360);
+  }
 
   const [form, setForm] = useState<FormState>({
     business_name: "",
@@ -173,8 +195,23 @@ function StartPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
-
-      <div className="relative mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-10">
+      {transitioning && (
+        <div className="project-transition">
+          <LatticeLoader
+            label={transitionLabel}
+            showTimer={false}
+            pattern="orbit"
+            fontSize={18}
+            cellSize={7}
+            step={65}
+          />
+        </div>
+      )}
+      <div
+        inert={transitioning}
+        aria-busy={transitioning || submitting}
+        className="relative mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-10"
+      >
         {/* Top bar */}
         <div className="flex items-center justify-between">
           <Link
@@ -289,7 +326,8 @@ function StartPage() {
                 <Field label="Selected engagement">
                   <div className="grid gap-3 sm:grid-cols-3">
                     {(["standard", "premium", "custom"] as const).map((p) => (
-                      <Button variant="ghost"
+                      <Button
+                        variant="ghost"
                         key={p}
                         type="button"
                         onClick={() => set("selected_package", p)}
@@ -348,7 +386,8 @@ function StartPage() {
                             ["2m", "Within 2 months"],
                           ] as const
                         ).map(([val, label]) => (
-                          <Button variant="ghost"
+                          <Button
+                            variant="ghost"
                             key={val}
                             type="button"
                             onClick={() => set("timeframe", val)}
@@ -385,7 +424,8 @@ function StartPage() {
                         ["high", "High"],
                       ] as const
                     ).map(([val, label]) => (
-                      <Button variant="ghost"
+                      <Button
+                        variant="ghost"
                         key={val}
                         type="button"
                         onClick={() => set("urgency_level", val)}
@@ -426,32 +466,28 @@ function StartPage() {
 
         {/* Nav buttons */}
         <div className="flex items-center justify-between gap-4 border-t border-border pt-6">
-          <Button variant="ghost"
+          <Button
+            variant="ghost"
             type="button"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
-            disabled={step === 0 || submitting}
+            disabled={step === 0 || submitting || transitioning}
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground disabled:opacity-0"
           >
             Back
           </Button>
 
           {step < STEPS.length - 1 ? (
-            <MagneticButton
-              onClick={() => stepValid && setStep((s) => s + 1)}
-              disabled={!stepValid}
-            >
+            <MagneticButton onClick={continueStep} disabled={!stepValid || transitioning}>
               Continue
             </MagneticButton>
           ) : (
             <MagneticButton onClick={handleSubmit} disabled={submitting}>
               {submitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Submitting…
+                  <LatticeLoader label="Submitting" showTimer={false} pattern="orbit" />
                 </>
               ) : (
-                <>
-                  Submit request
-                </>
+                <>Submit request</>
               )}
             </MagneticButton>
           )}
@@ -482,7 +518,6 @@ function Confirmation({
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
-
       <div className="relative mx-auto max-w-3xl px-6 py-16">
         <Reveal>
           <div className="text-center">
@@ -534,15 +569,10 @@ function Confirmation({
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <MagneticButton onClick={onBooked} disabled={booked} variant="ghost">
-                {booked ? (
-                  <>
-                    Call marked as booked
-                  </>
-                ) : (
-                  "I've booked my call"
-                )}
+                {booked ? <>Call marked as booked</> : "I've booked my call"}
               </MagneticButton>
-              <Button variant="ghost"
+              <Button
+                variant="ghost"
                 onClick={onHome}
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
@@ -648,7 +678,8 @@ function Toggle({
   label: string;
 }) {
   return (
-    <Button variant="ghost"
+    <Button
+      variant="ghost"
       type="button"
       role="switch"
       aria-checked={on}

@@ -1,0 +1,24 @@
+import type { ComponentType } from "react";
+declare const LatticeLoader: ComponentType<{
+  label?: string;
+  doneLabel?: string;
+  errorLabel?: string;
+  status?: "working" | "done" | "error";
+  pattern?: string;
+  grid?: 3 | 4;
+  shape?: "square" | "round";
+  color?: string;
+  doneColor?: string;
+  errorColor?: string;
+  cellSize?: number;
+  gap?: number;
+  fontSize?: number;
+  step?: number;
+  idleOpacity?: number;
+  glow?: boolean;
+  glowColor?: string;
+  showTimer?: boolean;
+  elapsed?: number;
+  className?: string;
+}>;
+export default LatticeLoader;

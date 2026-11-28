@@ -1,0 +1,25 @@
+import type { ComponentType } from "react";
+declare const MetallicPaint: ComponentType<{
+  text?: string;
+  imageSrc?: string;
+  fontFamily?: string;
+  fontWeight?: number;
+  color?: string;
+  backgroundColor?: string;
+  density?: number;
+  softness?: number;
+  dispersion?: number;
+  distortion?: number;
+  edgeBend?: number;
+  angle?: number;
+  speed?: number;
+  scale?: number;
+  rotation?: number;
+  mouseTilt?: number;
+  lightMode?: boolean;
+  intro?: boolean;
+  paused?: boolean;
+  dpr?: number;
+  className?: string;
+}>;
+export default MetallicPaint;

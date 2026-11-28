@@ -24,3 +24,5 @@
 
 - Keep the supplied OptionWheel source local with declarations; use it for blueprint example selection without hijacking page scrolling.
 - Keep process illumination and drafting-tool rendering in semantic CSS tokens; use event-driven animation and static reduced-motion layouts.
+- Keep supplied MetallicPaint and LatticeLoader sources local with declarations; resolve metallic colors after commit and retain readable text when WebGL is unavailable.
+- Keep onboarding step loaders as short, client-only transitions without per-step persistence; only the existing final submission writes a lead.

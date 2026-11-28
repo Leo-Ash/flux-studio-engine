@@ -1,0 +1,31 @@
+.metallic-paint {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.metallic-paint-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.metallic-paint-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 72px;
+  color: var(--foreground);
+}
+.metallic-paint[data-ready="true"] .metallic-paint-fallback {
+  opacity: 0;
+}
+@media (max-width: 767px) {
+  .metallic-paint-fallback {
+    font-size: 52px;
+  }
+}
