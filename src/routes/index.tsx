@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Blueprint } from "@/components/flux/Blueprint";
+import { NewAge } from "@/components/flux/NewAge";
 import { FluxHero } from "@/components/flux/FluxHero";
 import { FluxNav } from "@/components/flux/FluxNav";
 import { Reveal, MagneticLink, GradientDivider } from "@/components/flux/ui";
@@ -116,6 +117,7 @@ function Index() {
       <FluxNav />
 
       <FluxHero />
+      <NewAge />
 
       {/* ETHOS — asymmetric */}
       <section id="ethos" className="relative border-t border-border px-6 py-20 md:py-24">

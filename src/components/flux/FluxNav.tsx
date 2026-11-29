@@ -53,11 +53,11 @@ export function FluxNav() {
         width="100%"
         height={58}
         borderRadius={30}
-        distortionScale={scrolled ? -45 : -30}
+        distortionScale={scrolled ? -65 : -50}
         displace={0.5}
         greenOffset={0}
         blueOffset={0}
-        backgroundOpacity={0.06}
+        backgroundOpacity={0.02}
         className="flux-nav-glass pointer-events-auto max-w-5xl"
       >
         <div className="flex w-full items-center justify-between gap-4 px-5">

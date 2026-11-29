@@ -1,6 +1,5 @@
 import TechText from "@/components/react-bits/TechText";
 import Strands from "@/components/react-bits/Strands";
-import MetallicPaint from "@/components/react-bits/MetallicPaint";
 import { MagneticLink } from "./ui";
 import { useFinePointer, usePrefersReducedMotion } from "./useHydrated";
 
@@ -48,28 +47,6 @@ export function FluxHero() {
           </span>
         </h1>
         <div className="flux-hero-copy max-w-xl">
-          <h2 className="flux-hero-headline text-foreground">
-            Prepare your business for the
-            <span className="sr-only"> new age</span>
-            <span className="flux-metallic-text block" aria-hidden="true">
-              <MetallicPaint
-                text="new age"
-                fontFamily="Manrope, sans-serif"
-                fontWeight={700}
-                color="var(--foreground)"
-                density={3}
-                softness={0.55}
-                dispersion={0}
-                distortion={0.12}
-                edgeBend={0.5}
-                speed={reduce ? 0 : 0.45}
-                mouseTilt={fine && !reduce ? 0.6 : 0}
-                scale={0.93}
-                intro={false}
-                dpr={1.5}
-              />
-            </span>
-          </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
             Get a custom website demo free before you pay a dime. Pay once, only if you like it, and
             we'll take care of your site for a lifetime, helping your business appear in Google

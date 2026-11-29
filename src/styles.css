@@ -99,8 +99,8 @@
   --blueprint: oklch(0.31 0.09 245);
   --blueprint-ink: oklch(0.94 0.015 230);
   --blueprint-line: oklch(0.77 0.07 245 / 0.23);
-  --nav-glass: color-mix(in oklab, var(--card) 32%, transparent);
-  --nav-edge: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --nav-glass: color-mix(in oklab, var(--card) 12%, transparent);
+  --nav-edge: color-mix(in oklab, var(--foreground) 38%, transparent);
   --nav-sheen: linear-gradient(
     120deg,
     color-mix(in oklab, var(--foreground) 10%, transparent),
@@ -279,7 +279,7 @@
 .flux-hero {
   padding-top: 6rem;
   padding-bottom: 3rem;
-  min-height: 740px;
+  min-height: 640px;
 }
 .flux-hero-wordmark {
   height: 190px;
@@ -306,10 +306,10 @@
   box-shadow: var(--nav-shadow);
 }
 .flux-nav-glass.glass-surface--svg {
-  backdrop-filter: var(--filter-id) blur(7px) saturate(1.35);
+  backdrop-filter: var(--filter-id) blur(3px) saturate(1.5);
 }
 .flux-nav-glass.glass-surface--fallback {
-  backdrop-filter: blur(7px) saturate(1.35);
+  backdrop-filter: blur(3px) saturate(1.5);
 }
 .project-transition {
   position: fixed;
@@ -455,53 +455,57 @@
   fill: color-mix(in oklab, var(--blueprint-ink) 10%, transparent);
 }
 
-.blueprint-story {
-  height: 240vh;
-}
+/* The drafting frame belongs only to the preview, never behind its text. */
+.blueprint-story { height: 340vh; }
 .blueprint-sticky {
   position: sticky;
   top: 0;
-  min-height: 740px;
+  min-height: 760px;
   height: 100svh;
   display: flex;
   align-items: center;
-  overflow: hidden;
+  padding: 100px 0 56px;
+}
+.blueprint-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 40px;
+}
+.blueprint-selector { min-width: 0; }
+.blueprint-wheel { height: 420px; }
+.blueprint-scene {
+  position: relative;
+  perspective: 1100px;
+  padding: 36px;
 }
 .blueprint-background {
   position: absolute;
   width: 100%;
   height: 100%;
   inset: 0;
-  opacity: 0.28;
-}
-.blueprint-selector {
-  margin: 12px auto 8px;
-  max-width: 380px;
-}
-.blueprint-wheel {
-  height: 125px;
-}
-.blueprint-scene {
-  perspective: 1100px;
-  margin: 0 auto;
-  max-width: 680px;
+  opacity: 0.65;
+  pointer-events: none;
 }
 .blueprint-scene-surface {
-  transform: rotateX(var(--scene-tilt, 0deg)) rotateY(-5deg);
+  position: relative;
+  transform: rotateX(var(--scene-tilt, 0deg)) rotateY(-3deg);
   transform-style: preserve-3d;
   transition: transform 0.35s ease-out;
-  animation: blueprint-arrive 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: blueprint-arrive 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .blueprint-example-card {
-  min-height: 290px;
+  min-height: 270px;
   border: 1px solid var(--blueprint-line);
-  border-radius: 8px;
-  padding: 2rem;
+  border-radius: 4px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 24px;
+  text-align: center;
   background: color-mix(in oklab, var(--blueprint) 62%, var(--ink));
   box-shadow: var(--blueprint-shadow);
 }
@@ -524,17 +528,17 @@
 .blueprint-reveal-sample {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: 1rem 1.25rem;
 }
 .blueprint-reveal-sample span {
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: 2rem;
   color: var(--blueprint-ink);
   animation: blueprint-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .blueprint-caption {
-  margin-top: 30px;
-  min-height: 92px;
+  margin-top: 24px;
+  min-height: 104px;
 }
 .blueprint-toggle {
   display: inline-flex;
@@ -567,7 +571,7 @@
   border-color: var(--telemetry);
   background: var(--blueprint);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .blueprint-mobile-tabs {
     display: none;
   }
@@ -609,29 +613,6 @@
     height: 95px;
     margin-left: -10px;
   }
-  .blueprint-story {
-    height: auto;
-  }
-  .blueprint-sticky {
-    position: relative;
-    height: auto;
-    min-height: 0;
-    padding: 72px 0;
-  }
-  .blueprint-selector {
-    margin: 28px auto;
-  }
-  .blueprint-example-card {
-    min-height: 280px;
-    padding: 1.5rem 1rem;
-  }
-  .blueprint-reveal-sample {
-    flex-direction: column;
-    gap: 12px;
-  }
-  .blueprint-scene-surface {
-    transform: rotateY(-3deg);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .blueprint-story {
@@ -648,4 +629,76 @@
   .blueprint-draw {
     stroke-dashoffset: 0;
   }
+}
+
+.flux-new-age {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+  overflow: clip;
+}
+.new-age-intro {
+  opacity: 0;
+  transform: translateY(70px);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.flux-new-age[data-revealed="true"] .new-age-intro { opacity: 1; transform: none; }
+.new-age-heading { font-size: 48px; line-height: 1.2; max-width: 760px; }
+.new-age-metallic { display: block; width: min(100%, 650px); height: 210px; margin-top: 16px; }
+.new-age-fallback { font-family: var(--font-sans); font-size: 96px; font-weight: 700; }
+.new-age-support { margin-top: 24px; }
+.blueprint-layer-sample { position: relative; overflow: hidden; }
+.blueprint-layer-grid {
+  position: absolute; inset: 36px;
+  border: 1px solid var(--blueprint-line);
+  background-image: linear-gradient(var(--blueprint-line) 1px, transparent 1px), linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transform: rotate(-12deg); animation: blueprint-depth 5s ease-in-out infinite alternate;
+}
+.blueprint-layer-outline {
+  position: absolute; inset: 55px 65px;
+  border: 1px solid var(--telemetry); transform: rotate(8deg);
+  animation: blueprint-depth 5s 0.5s ease-in-out infinite alternate-reverse;
+}
+.blueprint-layer-type { position: relative; font-family: var(--font-display); font-size: 32px; color: var(--blueprint-ink); }
+.blueprint-layer-type span, .blueprint-layer-type strong { display: block; font-weight: 400; }
+.blueprint-adaptive {
+  width: 100%; max-width: 330px; min-height: 140px; padding: 20px;
+  border: 1px solid var(--blueprint-line); border-radius: 4px;
+  transition: max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blueprint-adaptive[data-compact="true"] { max-width: 150px; }
+.blueprint-adaptive-heading { color: var(--blueprint-ink); text-align: left; font-size: 20px; }
+.blueprint-adaptive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.blueprint-adaptive-grid span { height: 32px; border: 1px solid var(--blueprint-line); background: color-mix(in oklab, var(--blueprint-ink) 8%, transparent); }
+.blueprint-adaptive[data-compact="true"] .blueprint-adaptive-grid { grid-template-columns: 1fr; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--destructive); }
+@keyframes blueprint-depth { to { transform: translateY(-10px) rotate(0); } }
+@media (max-width: 1023px), (max-height: 759px) {
+  .blueprint-story { height: auto; }
+  .blueprint-sticky { position: relative; height: auto; min-height: 0; padding: 88px 0; }
+}
+@media (max-width: 1023px) {
+  .blueprint-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .blueprint-wheel { display: none; }
+  .blueprint-mobile-tabs { display: flex; justify-content: flex-start; gap: 8px; }
+  .blueprint-mobile-tab { font-size: 13px; padding: 12px; }
+  .blueprint-detail { max-width: 720px; width: 100%; }
+}
+@media (max-width: 767px) {
+  .flux-new-age { min-height: 480px; padding: 80px 0; }
+  .new-age-heading { font-size: 32px; }
+  .new-age-metallic { height: 150px; margin-top: 8px; }
+  .new-age-fallback { font-size: 64px; }
+  .new-age-support { margin-top: 12px; }
+  .blueprint-scene { padding: 20px; }
+  .blueprint-example-card { padding: 20px 12px; min-height: 290px; }
+  .blueprint-reveal-sample { flex-direction: column; gap: 12px; }
+  .blueprint-layer-type { font-size: 28px; }
+  .blueprint-caption { min-height: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-age-intro { opacity: 1; transform: none; }
+  .blueprint-layer-grid, .blueprint-layer-outline { animation: none; }
 }

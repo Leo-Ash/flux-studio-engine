@@ -22,7 +22,10 @@
 - Use the Flux navigation wrapper to convert semantic colors into shader RGB after hydration; this keeps the navigation SSR-safe and theme-adherent.
 - Keep the architectural blueprint as an interactive client-side presentation, not a live telemetry panel; measured performance must never be inferred from illustrative drawings.
 
-- Keep the supplied OptionWheel source local with declarations; use it for blueprint example selection without hijacking page scrolling.
+- Keep the supplied OptionWheel source local with declarations and a controlled selection prop; synchronize the left wheel with the scroll story without remounting it or hijacking page scrolling.
 - Keep process illumination and drafting-tool rendering in semantic CSS tokens; use event-driven animation and static reduced-motion layouts.
 - Keep supplied MetallicPaint and LatticeLoader sources local with declarations; resolve metallic colors after commit and retain readable text when WebGL is unavailable.
 - Keep onboarding step loaders as short, client-only transitions without per-step persistence; only the existing final submission writes a lead.
+
+- Mount the metallic entrance only when its dedicated below-hero section enters view; this preserves the introduction until the visitor reaches it.
+- Keep inquiry validation in a browser-safe pure module with tests; run it after the short visual transition and never persist intermediate steps.

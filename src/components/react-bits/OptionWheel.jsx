@@ -21,6 +21,7 @@ const DEFAULT_ITEMS = [
 const OptionWheel = ({
   items = DEFAULT_ITEMS,
   defaultSelected = 3,
+  selected,
   onChange,
   textColor = 'var(--muted-foreground)',
   activeColor = 'var(--foreground)',
@@ -235,6 +236,10 @@ const OptionWheel = ({
   useEffect(() => {
     applyTarget(targetRef.current, false);
   }, [items, fontSize, spacing, curve, tilt, blur, fade, minOpacity, side, loop, smoothing, applyTarget]);
+
+  useEffect(() => {
+    if (selected != null) applyTarget(selected, true);
+  }, [selected, applyTarget]);
 
   useEffect(
     () => () => {

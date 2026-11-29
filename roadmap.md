@@ -1,6 +1,7 @@
 # Current request
 
-- [x] Remove the blueprint pencil and eraser; center its examples as the primary scrolling scene.
-- [x] Clarify navigation glass and add supplied metallic “new age” hero text and updated offer.
-- [x] Add short LatticeLoader transitions on project entry and each Continue, without backend changes.
-- [x] Verify desktop, mobile, reduced motion and all inquiry steps; save changes.
+- [ ] Move metallic “new age” into its own scroll-revealed section below the hero.
+- [ ] Recompose blueprint with a left option wheel and spacious right-hand interactive designs and information.
+- [ ] Make navigation glass clearer.
+- [ ] Validate inquiry details after the short loader; show an accessible failure dialog with Try again.
+- [ ] Verify desktop, mobile, reduced motion and form recovery; save changes.

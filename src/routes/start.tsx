@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Reveal, MagneticButton } from "@/components/flux/ui";
 import { submitLead, markDiscoveryScheduled, type LeadInput } from "@/lib/leads.functions";
 import { cn } from "@/lib/utils";
+import { validateProjectStep, type ProjectErrors } from "@/lib/project-validation";
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogAction } from "@/components/ui/alert-dialog";
 
 const CALENDLY_URL = "https://calendly.com/leuleyob/30min";
 
@@ -84,6 +86,8 @@ function StartPage() {
   const [leadId, setLeadId] = useState<string | null>(null);
   const [booked, setBooked] = useState(false);
   const [transitioning, setTransitioning] = useState(true);
+  const [validationErrors, setValidationErrors] = useState<ProjectErrors>({});
+  const [failed, setFailed] = useState(false);
   const [transitionLabel, setTransitionLabel] = useState("Starting your project");
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -95,12 +99,18 @@ function StartPage() {
   }, []);
 
   function continueStep() {
-    if (!stepValid || transitioning || submitting) return;
-    setTransitionLabel("Next");
+    if (transitioning || submitting) return;
+    setTransitionLabel("Checking your details");
     setTransitioning(true);
     transitionTimer.current = setTimeout(() => {
-      setStep((current) => Math.min(STEPS.length - 1, current + 1));
+      const errors = validateProjectStep(step, form);
+      setValidationErrors(errors);
       setTransitioning(false);
+      if (Object.keys(errors).length) {
+        setFailed(true);
+        return;
+      }
+      setStep((current) => Math.min(STEPS.length - 1, current + 1));
       window.scrollTo({ top: 0, behavior: "instant" });
     }, 360);
   }
@@ -127,21 +137,24 @@ function StartPage() {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
-  const stepValid = useMemo(() => {
-    if (step === 0) {
-      return (
-        form.business_name.trim() &&
-        form.contact_name.trim() &&
-        /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim())
-      );
-    }
-    if (step === 1) return form.business_description.trim().length > 2;
-    return true;
-  }, [step, form]);
-
   const progress = ((step + 1) / STEPS.length) * 100;
 
   async function handleSubmit() {
+    if (submitting || transitioning) return;
+    const identityErrors = validateProjectStep(0, form);
+    const contextErrors = validateProjectStep(1, form);
+    const errors = { ...identityErrors, ...contextErrors };
+    if (Object.keys(errors).length) {
+      setTransitionLabel("Checking your details");
+      setTransitioning(true);
+      transitionTimer.current = setTimeout(() => {
+        setStep(Object.keys(identityErrors).length ? 0 : 1);
+        setValidationErrors(errors);
+        setTransitioning(false);
+        setFailed(true);
+      }, 360);
+      return;
+    }
     setSubmitting(true);
     setError(null);
     const payload: LeadInput = {
@@ -195,6 +208,21 @@ function StartPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
+      <AlertDialog open={failed} onOpenChange={setFailed}>
+        <AlertDialogContent className="max-w-[calc(100%-3rem)] rounded-lg sm:max-w-md" onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          requestAnimationFrame(() => document.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]')?.focus());
+        }}>
+          <AlertDialogTitle className="text-2xl">A few details need another look.</AlertDialogTitle>
+          <AlertDialogDescription>
+            Your progress is saved here. Please correct the highlighted fields before continuing.
+          </AlertDialogDescription>
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            {Object.entries(validationErrors).map(([field, message]) => <li key={field}>{message}</li>)}
+          </ul>
+          <AlertDialogAction className="mt-2 justify-self-start">Try again</AlertDialogAction>
+        </AlertDialogContent>
+      </AlertDialog>
       {transitioning && (
         <div className="project-transition">
           <LatticeLoader
@@ -208,7 +236,7 @@ function StartPage() {
         </div>
       )}
       <div
-        inert={transitioning}
+        inert={transitioning || failed}
         aria-busy={transitioning || submitting}
         className="relative mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-10"
       >
@@ -245,32 +273,36 @@ function StartPage() {
           <Reveal key={step}>
             {step === 0 && (
               <StepShell eyebrow="Business identity" title="Let's start with the essentials.">
-                <Field label="Business name" required>
+                <Field error={validationErrors.business_name} label="Business name" required>
                   <TextInput
+                    invalid={Boolean(validationErrors.business_name)}
                     value={form.business_name}
                     onChange={(v) => set("business_name", v)}
                     placeholder="Acme Coffee Co."
                   />
                 </Field>
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Your name" required>
+                  <Field error={validationErrors.contact_name} label="Your name" required>
                     <TextInput
-                      value={form.contact_name}
+                      invalid={Boolean(validationErrors.contact_name)}
+                    value={form.contact_name}
                       onChange={(v) => set("contact_name", v)}
                       placeholder="Jane Doe"
                     />
                   </Field>
-                  <Field label="Phone">
+                  <Field error={validationErrors.phone} label="Phone">
                     <TextInput
-                      value={form.phone}
+                      invalid={Boolean(validationErrors.phone)}
+                    value={form.phone}
                       onChange={(v) => set("phone", v)}
                       placeholder="+1 555 000 0000"
                     />
                   </Field>
                 </div>
-                <Field label="Email" required>
+                <Field error={validationErrors.email} label="Email" required>
                   <TextInput
                     type="email"
+                    invalid={Boolean(validationErrors.email)}
                     value={form.email}
                     onChange={(v) => set("email", v)}
                     placeholder="jane@acmecoffee.com"
@@ -284,9 +316,10 @@ function StartPage() {
                       placeholder="Hospitality, retail…"
                     />
                   </Field>
-                  <Field label="Current website">
+                  <Field error={validationErrors.current_website} label="Current website">
                     <TextInput
-                      value={form.current_website}
+                      invalid={Boolean(validationErrors.current_website)}
+                    value={form.current_website}
                       onChange={(v) => set("current_website", v)}
                       placeholder="none, or a URL"
                     />
@@ -297,8 +330,9 @@ function StartPage() {
 
             {step === 1 && (
               <StepShell eyebrow="Business context" title="Tell us your story.">
-                <Field label="What does your business do?" required>
+                <Field error={validationErrors.business_description} label="What does your business do?" required>
                   <TextArea
+                    invalid={Boolean(validationErrors.business_description)}
                     value={form.business_description}
                     onChange={(v) => set("business_description", v)}
                     placeholder="We roast small-batch coffee and run two cafés…"
@@ -477,7 +511,7 @@ function StartPage() {
           </Button>
 
           {step < STEPS.length - 1 ? (
-            <MagneticButton onClick={continueStep} disabled={!stepValid || transitioning}>
+            <MagneticButton onClick={continueStep} disabled={transitioning || submitting}>
               Continue
             </MagneticButton>
           ) : (
@@ -607,10 +641,12 @@ function StepShell({
 function Field({
   label,
   required,
+  error,
   children,
 }: {
   label: string;
   required?: boolean;
+  error?: string | undefined;
   children: React.ReactNode;
 }) {
   return (
@@ -620,6 +656,7 @@ function Field({
         {required && <span className="ml-1 text-flux">*</span>}
       </span>
       {children}
+      {error && <span className="mt-2 block text-xs text-destructive" role="alert">{error}</span>}
     </label>
   );
 }
@@ -629,15 +666,18 @@ function TextInput({
   onChange,
   placeholder,
   type = "text",
+  invalid = false,
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   type?: string;
+  invalid?: boolean;
 }) {
   return (
     <input
       type={type}
+      aria-invalid={invalid}
       value={value}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
@@ -651,14 +691,17 @@ function TextArea({
   onChange,
   placeholder,
   rows = 3,
+  invalid = false,
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   rows?: number;
+  invalid?: boolean;
 }) {
   return (
     <textarea
+      aria-invalid={invalid}
       value={value}
       rows={rows}
       placeholder={placeholder}
