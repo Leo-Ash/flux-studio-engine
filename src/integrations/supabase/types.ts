@@ -37,6 +37,7 @@ export type Database = {
           unique_value: string | null
           urgency_level: Database["public"]["Enums"]["lead_urgency"]
         }
+        ComputedFields: never
         Insert: {
           additional_notes?: string | null
           business_description?: string | null
