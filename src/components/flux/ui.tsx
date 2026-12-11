@@ -108,14 +108,20 @@ export function MagneticLink({
       ? "bg-primary text-primary-foreground hover:bg-primary/90"
       : "border border-border text-foreground hover:bg-secondary";
   return (
-    <Button asChild variant={variant === "primary" ? "default" : "outline"} className={cn(base, styles, className)}><Link
-      to={to}
-      search={search as never}
-      ref={ref as never}
+    <Button
+      asChild
+      variant={variant === "primary" ? "default" : "outline"}
       className={cn(base, styles, className)}
     >
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </Link></Button>
+      <Link
+        to={to}
+        search={search as never}
+        ref={ref as never}
+        className={cn(base, styles, className)}
+      >
+        <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
+      </Link>
+    </Button>
   );
 }
 

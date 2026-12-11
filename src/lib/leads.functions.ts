@@ -94,7 +94,10 @@ function internalEmailHtml(lead: LeadInput, leadId: string, createdAt: string) {
     ["Customers", lead.target_audience],
     ["Differentiator", lead.unique_value],
     ["Project goals", lead.project_goals],
-    ["Timeline", lead.deadline_type === "fixed" ? `Fixed — ${lead.deadline_date ?? "n/a"}` : "Flexible"],
+    [
+      "Timeline",
+      lead.deadline_type === "fixed" ? `Fixed — ${lead.deadline_date ?? "n/a"}` : "Flexible",
+    ],
     ["Urgency", lead.urgency_level],
     ["Notes", lead.additional_notes],
   ];
@@ -169,7 +172,7 @@ export const submitLead = createServerFn({ method: "POST" })
 
     const insertRow = {
       ...data,
-      deadline_date: data.deadline_type === "fixed" ? data.deadline_date ?? null : null,
+      deadline_date: data.deadline_type === "fixed" ? (data.deadline_date ?? null) : null,
     };
 
     let leadId = "";
@@ -177,11 +180,7 @@ export const submitLead = createServerFn({ method: "POST" })
 
     // 1. Supabase — the source of truth. Retry once, never lose the lead.
     const doInsert = () =>
-      supabaseAdmin
-        .from("leads")
-        .insert(insertRow)
-        .select("id, created_at")
-        .single();
+      supabaseAdmin.from("leads").insert(insertRow).select("id, created_at").single();
 
     let { data: inserted, error } = await doInsert();
     if (error) {
@@ -216,9 +215,6 @@ export const markDiscoveryScheduled = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    await supabaseAdmin
-      .from("leads")
-      .update({ discovery_call_scheduled: true })
-      .eq("id", data.id);
+    await supabaseAdmin.from("leads").update({ discovery_call_scheduled: true }).eq("id", data.id);
     return { ok: true };
   });

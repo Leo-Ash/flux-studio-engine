@@ -6,10 +6,10 @@ import GooeyNav from "@/components/react-bits/GooeyNav";
 import { Button } from "@/components/ui/button";
 
 const items = [
-  { label: "Home", href: "/#home" },
-  { label: "Ethos", href: "/#ethos" },
-  { label: "Process", href: "/#process" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Home", href: `${import.meta.env.BASE_URL}#home` },
+  { label: "Ethos", href: `${import.meta.env.BASE_URL}#ethos` },
+  { label: "Process", href: `${import.meta.env.BASE_URL}#process` },
+  { label: "Pricing", href: `${import.meta.env.BASE_URL}#pricing` },
 ];
 
 export function FluxNav() {

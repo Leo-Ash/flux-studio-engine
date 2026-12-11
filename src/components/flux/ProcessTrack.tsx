@@ -40,11 +40,17 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
         card.style.setProperty("--focus", focus.toFixed(3));
       }
     };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   return (
@@ -56,18 +62,24 @@ export function ProcessTrack({ steps }: { steps: Step[] }) {
             {steps.map((s, i) => (
               <div
                 key={s.n}
-                ref={(el) => { cardRefs.current[i] = el; }}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
                 className="process-card relative flex h-[52vh] min-h-[360px] w-[70vw] shrink-0 flex-col justify-between rounded-md border border-border bg-card p-8 will-change-transform lg:w-[40vw]"
               >
                 <div className="relative font-mono text-6xl leading-none text-flux">{s.n}</div>
                 <div className="relative">
                   <h3 className="text-3xl text-foreground md:text-4xl">{s.t}</h3>
-                  <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{s.d}</p>
+                  <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
+                    {s.d}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="process-progress" aria-hidden="true"><span /></div>
+          <div className="process-progress" aria-hidden="true">
+            <span />
+          </div>
         </div>
       </div>
 

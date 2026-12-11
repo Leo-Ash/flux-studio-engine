@@ -44,12 +44,40 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function addPublicPageCacheHeaders(request: Request, response: Response): Response {
+  if (request.method !== "GET" || response.status !== 200) return response;
+
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) return response;
+
+  const url = new URL(request.url);
+  const basePath = (process.env.VITE_BASE_PATH ?? "").replace(/\/$/, "");
+  const pathname =
+    basePath && url.pathname.startsWith(basePath)
+      ? url.pathname.slice(basePath.length) || "/"
+      : url.pathname;
+  const headers = new Headers(response.headers);
+
+  if (pathname === "/start" || pathname.startsWith("/start/")) {
+    headers.set("Cache-Control", "private, no-store");
+  } else if (pathname === "/" || pathname === "/privacy") {
+    headers.set("Cache-Control", "public, max-age=60, stale-while-revalidate=600");
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return addPublicPageCacheHeaders(request, normalized);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

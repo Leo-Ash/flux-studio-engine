@@ -9,7 +9,14 @@ import { Reveal, MagneticButton } from "@/components/flux/ui";
 import { submitLead, markDiscoveryScheduled, type LeadInput } from "@/lib/leads.functions";
 import { cn } from "@/lib/utils";
 import { validateProjectStep, type ProjectErrors } from "@/lib/project-validation";
-import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogAction } from "@/components/ui/alert-dialog";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog";
+import { RoutePageSkeleton } from "@/components/flux/LoadingSkeleton";
 
 const CALENDLY_URL = "https://calendly.com/leuleyob/30min";
 
@@ -37,6 +44,7 @@ export const Route = createFileRoute("/start")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  pendingComponent: RoutePageSkeleton,
   component: StartPage,
 });
 
@@ -209,16 +217,25 @@ function StartPage() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
       <AlertDialog open={failed} onOpenChange={setFailed}>
-        <AlertDialogContent className="max-w-[calc(100%-3rem)] rounded-lg sm:max-w-md" onCloseAutoFocus={(event) => {
-          event.preventDefault();
-          requestAnimationFrame(() => document.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]')?.focus());
-        }}>
+        <AlertDialogContent
+          className="max-w-[calc(100%-3rem)] rounded-lg sm:max-w-md"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            requestAnimationFrame(() =>
+              document
+                .querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]')
+                ?.focus(),
+            );
+          }}
+        >
           <AlertDialogTitle className="text-2xl">A few details need another look.</AlertDialogTitle>
           <AlertDialogDescription>
             Your progress is saved here. Please correct the highlighted fields before continuing.
           </AlertDialogDescription>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            {Object.entries(validationErrors).map(([field, message]) => <li key={field}>{message}</li>)}
+            {Object.entries(validationErrors).map(([field, message]) => (
+              <li key={field}>{message}</li>
+            ))}
           </ul>
           <AlertDialogAction className="mt-2 justify-self-start">Try again</AlertDialogAction>
         </AlertDialogContent>
@@ -285,7 +302,7 @@ function StartPage() {
                   <Field error={validationErrors.contact_name} label="Your name" required>
                     <TextInput
                       invalid={Boolean(validationErrors.contact_name)}
-                    value={form.contact_name}
+                      value={form.contact_name}
                       onChange={(v) => set("contact_name", v)}
                       placeholder="Jane Doe"
                     />
@@ -293,7 +310,7 @@ function StartPage() {
                   <Field error={validationErrors.phone} label="Phone">
                     <TextInput
                       invalid={Boolean(validationErrors.phone)}
-                    value={form.phone}
+                      value={form.phone}
                       onChange={(v) => set("phone", v)}
                       placeholder="+1 555 000 0000"
                     />
@@ -319,7 +336,7 @@ function StartPage() {
                   <Field error={validationErrors.current_website} label="Current website">
                     <TextInput
                       invalid={Boolean(validationErrors.current_website)}
-                    value={form.current_website}
+                      value={form.current_website}
                       onChange={(v) => set("current_website", v)}
                       placeholder="none, or a URL"
                     />
@@ -330,7 +347,11 @@ function StartPage() {
 
             {step === 1 && (
               <StepShell eyebrow="Business context" title="Tell us your story.">
-                <Field error={validationErrors.business_description} label="What does your business do?" required>
+                <Field
+                  error={validationErrors.business_description}
+                  label="What does your business do?"
+                  required
+                >
                   <TextArea
                     invalid={Boolean(validationErrors.business_description)}
                     value={form.business_description}
@@ -656,7 +677,11 @@ function Field({
         {required && <span className="ml-1 text-flux">*</span>}
       </span>
       {children}
-      {error && <span className="mt-2 block text-xs text-destructive" role="alert">{error}</span>}
+      {error && (
+        <span className="mt-2 block text-xs text-destructive" role="alert">
+          {error}
+        </span>
+      )}
     </label>
   );
 }

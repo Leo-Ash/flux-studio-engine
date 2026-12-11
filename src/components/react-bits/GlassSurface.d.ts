@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, ReactNode } from "react";
 declare const GlassSurface: ComponentType<{
   children?: ReactNode;
   width?: number | string;
