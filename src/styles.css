@@ -116,7 +116,6 @@
     inset 0 1px 0 color-mix(in oklab, var(--blueprint-ink) 15%, transparent);
   --gradient-flux: var(--flux);
   --gradient-ink: var(--background);
-}
 
   --scene-light: color-mix(in oklab, var(--flux) 26%, transparent);
   --scene-warm: color-mix(in oklab, var(--telemetry) 18%, transparent);

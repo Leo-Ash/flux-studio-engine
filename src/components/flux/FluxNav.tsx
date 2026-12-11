@@ -5,6 +5,8 @@ import { useTheme } from "./useTheme";
 import GlassSurface from "@/components/react-bits/GlassSurface";
 import GooeyNav from "@/components/react-bits/GooeyNav";
 import { Button } from "@/components/ui/button";
+import darkLogo from "@/assets/flux-logo-dark.png.asset.json";
+import lightLogo from "@/assets/flux-logo-light.png.asset.json";
 
 const items = [
   { label: "Home", href: "/#home" },
@@ -66,11 +68,12 @@ export function FluxNav() {
         backgroundOpacity={0.02}
         className="flux-nav-glass pointer-events-auto max-w-5xl"
       >
-        <div className="flex w-full items-center justify-between gap-4 px-5">
-          <Button variant="ghost" size="icon" onClick={toggle}
-            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            className="flux-nav-frost h-9 w-9">
-            {theme === "light" ? <Moon /> : <Sun />}
+        <div className="flex w-full items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
+          <Button asChild variant="ghost" size="icon" className="h-10 w-10 shrink-0 overflow-hidden rounded-lg p-0">
+            <Link to="/" aria-label="Flux Studios home">
+              <img src={darkLogo.url} alt="" className="block h-10 w-10 object-contain [.light_&]:hidden" width={40} height={40} />
+              <img src={lightLogo.url} alt="" className="hidden h-10 w-10 object-contain [.light_&]:block" width={40} height={40} />
+            </Link>
           </Button>
 
           <div className="flux-nav-frost hidden md:block">
@@ -90,7 +93,12 @@ export function FluxNav() {
               gooeyness={0.4}
             />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <Button variant="ghost" size="icon" onClick={toggle}
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              className="flux-nav-frost h-9 w-9 shrink-0">
+              {theme === "light" ? <Moon /> : <Sun />}
+            </Button>
             <Button
               asChild
               variant="ghost"
