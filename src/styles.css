@@ -363,6 +363,18 @@
   width: 85%;
   opacity: 0.55;
   pointer-events: auto;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 48%,
+    #000 38%,
+    rgb(0 0 0 / 0.82) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 48%,
+    #000 38%,
+    rgb(0 0 0 / 0.82) 58%,
+    transparent 100%
+  );
 }
 .blueprint-section {
   background-color: var(--blueprint);
@@ -401,6 +413,18 @@
     height: 280px;
     width: 100%;
     opacity: 0.3;
+    -webkit-mask-image: radial-gradient(
+      ellipse 88% 72% at 50% 48%,
+      #000 34%,
+      rgb(0 0 0 / 0.76) 64%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 88% 72% at 50% 48%,
+      #000 34%,
+      rgb(0 0 0 / 0.76) 64%,
+      transparent 100%
+    );
   }
   .flux-hero-copy {
     margin-top: 2rem;
