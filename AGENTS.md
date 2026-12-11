@@ -30,3 +30,4 @@
 
 - Mount the metallic entrance only when its dedicated below-hero section enters view; this preserves the introduction until the visitor reaches it.
 - Keep inquiry validation in a browser-safe pure module with tests; run it after the short visual transition and never persist intermediate steps.
+- Trace the closing signature from the supplied logo silhouette and drive its sequential SVG masks with scroll progress; this preserves the actual mark and supports reversible, reduced-motion-safe drawing.

@@ -1,5 +1,10 @@
 # Current request
 
+- [x] Brighten hero lettering while preserving the approved scene flow.
+- [x] Use transparent outline-and-red logo cutouts in navigation.
+- [x] Add the closing Flux signature with a scroll-drawn line and sequential lettering.
+- [x] Verify desktop, mobile, theme switching and reduced motion; save changes.
+
 - [x] Add uploaded logo variants to the top bar, switch with the theme, and replace the browser icon.
 - [x] Repair the existing stylesheet syntax error and verify logo display on desktop and mobile.
 

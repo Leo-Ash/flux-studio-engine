@@ -4,6 +4,7 @@ import { NewAge } from "@/components/flux/NewAge";
 import { CinemaScene } from "@/components/flux/CinemaScene";
 import { FluxHero } from "@/components/flux/FluxHero";
 import { FluxNav } from "@/components/flux/FluxNav";
+import { FluxSignature } from "@/components/flux/FluxSignature";
 import { Reveal, MagneticLink, GradientDivider } from "@/components/flux/ui";
 import { ProcessTrack, type Step } from "@/components/flux/ProcessTrack";
 import { PricingCard, type Tier } from "@/components/flux/PricingCard";
@@ -215,6 +216,8 @@ function Index() {
           <MagneticLink to="/start" search={{ package: "premium" }}>Start your free concept</MagneticLink>
         </div></Reveal>
       </CinemaScene>
+
+      <FluxSignature />
 
       {/* FOOTER */}
       <footer className="border-t border-border px-6 py-14">

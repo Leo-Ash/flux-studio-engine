@@ -122,6 +122,10 @@
   --arch-line: color-mix(in oklab, var(--foreground) 22%, transparent);
   --arch-accent: color-mix(in oklab, var(--telemetry) 60%, transparent);
   --metal-glow: color-mix(in oklab, var(--flux-soft) 70%, transparent);
+  --hero-letter-glow: color-mix(in oklab, var(--foreground) 38%, transparent);
+  --hero-light-glow: color-mix(in oklab, var(--flux-soft) 48%, transparent);
+  --signature-red: oklch(0.66 0.23 27);
+  --signature-mask: oklch(1 0 0);
 }
 
 .light {
@@ -151,6 +155,8 @@
   --scene-light: color-mix(in oklab, var(--flux) 16%, transparent);
   --scene-warm: color-mix(in oklab, var(--telemetry) 16%, transparent);
   --metal-glow: color-mix(in oklab, var(--flux) 45%, transparent);
+  --hero-letter-glow: color-mix(in oklab, var(--flux) 18%, transparent);
+  --hero-light-glow: color-mix(in oklab, var(--flux-soft) 24%, transparent);
 }
 
 @layer base {
@@ -804,3 +810,58 @@ body {
 }
 .flux-hero > .scene-content { filter: none; width: 100%; }
 .new-age-wrap { width: 100%; }
+
+/* Light follows the letter edges, without washing out the wordmark. */
+.flux-hero-wordmark canvas {
+  filter: drop-shadow(0 0 12px var(--hero-letter-glow)) drop-shadow(0 0 38px var(--hero-light-glow));
+}
+.flux-nav-mark { animation: flux-mark-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes flux-mark-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(0.88); }
+  to { opacity: 1; transform: none; }
+}
+.flux-signature {
+  position: relative;
+  height: 165svh;
+  --signature-line: 0;
+  --signature-outline: 0;
+  --signature-fl: 0;
+  --signature-u: 0;
+  --signature-x: 0;
+  --signature-finish: 0;
+}
+.flux-signature-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 88px 24px 48px;
+}
+.flux-signature-connector { width: 2px; height: 80px; margin-top: 28px; overflow: visible; }
+.flux-signature-connector path {
+  fill: none; stroke: var(--foreground); stroke-width: 1;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-line));
+}
+.flux-signature-mark { position: relative; width: min(64vw, 320px); aspect-ratio: 1; margin-top: -10px; }
+.flux-signature-drawing { display: block; width: 100%; height: 100%; overflow: visible; }
+.flux-signature-outline {
+  fill: none; stroke: var(--foreground); stroke-width: 9;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-outline));
+}
+.flux-signature-brush {
+  fill: none; stroke: var(--signature-mask); stroke-width: 62; stroke-linecap: round; stroke-linejoin: round;
+}
+.flux-signature-brush path { stroke-dasharray: 1; }
+.signature-fl { stroke-dashoffset: calc(1 - var(--signature-fl)); }
+.signature-u { stroke-dashoffset: calc(1 - var(--signature-u)); }
+.signature-x { stroke-dashoffset: calc(1 - var(--signature-x)); }
+.flux-signature-ink { fill: var(--signature-red); }
+.flux-signature-finished { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--signature-finish); }
+@media (prefers-reduced-motion: reduce) {
+  .flux-signature { height: auto; }
+  .flux-signature-stage { position: relative; height: auto; min-height: 600px; }
+}

@@ -5,8 +5,8 @@ import { useTheme } from "./useTheme";
 import GlassSurface from "@/components/react-bits/GlassSurface";
 import GooeyNav from "@/components/react-bits/GooeyNav";
 import { Button } from "@/components/ui/button";
-import darkLogo from "@/assets/flux-logo-dark.png.asset.json";
-import lightLogo from "@/assets/flux-logo-light.png.asset.json";
+import darkLogo from "@/assets/flux-cutout-dark.png.asset.json";
+import lightLogo from "@/assets/flux-cutout-light.png.asset.json";
 
 const items = [
   { label: "Home", href: "/#home" },
@@ -69,7 +69,7 @@ export function FluxNav() {
         className="flux-nav-glass pointer-events-auto max-w-5xl"
       >
         <div className="flex w-full items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
-          <Button asChild variant="ghost" size="icon" className="h-10 w-10 shrink-0 overflow-hidden rounded-lg p-0">
+          <Button asChild variant="ghost" size="icon" className="flux-nav-mark h-10 w-10 shrink-0 overflow-hidden rounded-lg p-0">
             <Link to="/" aria-label="Flux Studios home">
               <img src={darkLogo.url} alt="" className="block h-10 w-10 object-contain [.light_&]:hidden" width={40} height={40} />
               <img src={lightLogo.url} alt="" className="hidden h-10 w-10 object-contain [.light_&]:block" width={40} height={40} />
