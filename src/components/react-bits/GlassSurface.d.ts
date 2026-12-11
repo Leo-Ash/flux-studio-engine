@@ -11,6 +11,11 @@ declare const GlassSurface: ComponentType<{
   greenOffset?: number;
   blueOffset?: number;
   refraction?: boolean;
+  borderWidth?: number;
+  brightness?: number;
+  opacity?: number;
+  blur?: number;
+  saturation?: number;
   className?: string;
 }>;
 export default GlassSurface;

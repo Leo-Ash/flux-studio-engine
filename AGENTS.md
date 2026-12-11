@@ -20,6 +20,7 @@
 
 - Keep supplied GlassSurface and GooeyNav sources and typed declarations alongside the other React Bits effects; local sources avoid license-dependent installation.
 - Use the Flux navigation wrapper to convert semantic colors into shader RGB after hydration; this keeps the navigation SSR-safe and theme-adherent.
+- Serve uploaded navigation logos through asset pointers and switch variants with the root theme class; this avoids a logo flash before hydration.
 - Keep the architectural blueprint as an interactive client-side presentation, not a live telemetry panel; measured performance must never be inferred from illustrative drawings.
 
 - Keep the supplied OptionWheel source local with declarations and a controlled selection prop; synchronize the left wheel with the scroll story without remounting it or hijacking page scrolling.
@@ -29,3 +30,4 @@
 
 - Mount the metallic entrance only when its dedicated below-hero section enters view; this preserves the introduction until the visitor reaches it.
 - Keep inquiry validation in a browser-safe pure module with tests; run it after the short visual transition and never persist intermediate steps.
+- Trace the closing signature from the supplied logo silhouette and drive its sequential SVG masks with scroll progress; this preserves the actual mark and supports reversible, reduced-motion-safe drawing.

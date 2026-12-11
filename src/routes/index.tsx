@@ -1,18 +1,14 @@
-import { lazy, Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Blueprint } from "@/components/flux/Blueprint";
+import { NewAge } from "@/components/flux/NewAge";
+import { CinemaScene } from "@/components/flux/CinemaScene";
 import { FluxHero } from "@/components/flux/FluxHero";
 import { FluxNav } from "@/components/flux/FluxNav";
+import { FluxSignature } from "@/components/flux/FluxSignature";
 import { Reveal, MagneticLink, GradientDivider } from "@/components/flux/ui";
 import { ProcessTrack, type Step } from "@/components/flux/ProcessTrack";
 import { PricingCard, type Tier } from "@/components/flux/PricingCard";
-import { RoutePageSkeleton, SectionSkeleton } from "@/components/flux/LoadingSkeleton";
-
-const NewAge = lazy(() =>
-  import("@/components/flux/NewAge").then((module) => ({ default: module.NewAge })),
-);
-const Blueprint = lazy(() =>
-  import("@/components/flux/Blueprint").then((module) => ({ default: module.Blueprint })),
-);
+import { RoutePageSkeleton } from "@/components/flux/LoadingSkeleton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -119,17 +115,15 @@ const steps: Step[] = [
 
 function Index() {
   return (
-    <div id="home" className="relative min-h-screen overflow-x-clip bg-background">
+    <div id="home" className="relative min-h-screen overflow-x-clip">
       <div className="flux-grain" aria-hidden="true" />
       <FluxNav />
 
       <FluxHero />
-      <Suspense fallback={<SectionSkeleton className="h-[420px] md:h-[520px]" />}>
-        <NewAge />
-      </Suspense>
+      <NewAge />
 
       {/* ETHOS — asymmetric */}
-      <section id="ethos" className="relative border-t border-border px-6 py-20 md:py-24">
+      <CinemaScene id="ethos" className="px-6 py-20 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <Reveal>
             <h2 className="text-4xl leading-tight text-foreground md:text-5xl">
@@ -163,7 +157,7 @@ function Index() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </CinemaScene>
 
       {/* PROCESS — scroll-pinned 3D track */}
       <section id="process" className="relative">
@@ -179,11 +173,9 @@ function Index() {
         </div>
       </section>
 
-      <Suspense fallback={<SectionSkeleton className="h-[720px]" />}>
-        <Blueprint />
-      </Suspense>
+      <Blueprint />
 
-      <section id="trust" className="border-b border-border px-6 py-20 md:py-28">
+      <CinemaScene id="trust" className="px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-20">
           <Reveal>
             <h2 className="text-4xl leading-tight text-foreground md:text-5xl">
@@ -206,10 +198,10 @@ function Index() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </CinemaScene>
 
       {/* PRICING */}
-      <section id="pricing" className="relative border-t border-border px-6 py-20 md:py-24">
+      <CinemaScene id="pricing" className="px-6 py-20 md:py-24">
         <div className="relative mx-auto max-w-6xl">
           <Reveal>
             <div className="max-w-2xl">
@@ -231,9 +223,9 @@ function Index() {
             ))}
           </div>
         </div>
-      </section>
+      </CinemaScene>
 
-      <section className="border-t border-border px-6 py-20 md:py-28">
+      <CinemaScene className="px-6 py-20 md:py-28">
         <Reveal>
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
@@ -250,7 +242,9 @@ function Index() {
             </MagneticLink>
           </div>
         </Reveal>
-      </section>
+      </CinemaScene>
+
+      <FluxSignature />
 
       {/* FOOTER */}
       <footer className="border-t border-border px-6 py-14">

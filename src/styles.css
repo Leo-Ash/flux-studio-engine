@@ -62,10 +62,10 @@
 :root {
   --radius: 0.75rem;
 
-  --background: oklch(0.13 0.008 260);
-  --foreground: oklch(0.96 0.005 85);
+  --background: oklch(0.18 0.018 255);
+  --foreground: oklch(0.97 0.006 85);
 
-  --card: oklch(0.16 0.01 260);
+  --card: oklch(0.22 0.02 255);
   --card-foreground: oklch(0.96 0.005 85);
   --popover: oklch(0.2 0.01 260);
   --popover-foreground: oklch(0.96 0.005 85);
@@ -77,7 +77,7 @@
   --secondary-foreground: oklch(0.96 0.005 85);
 
   --muted: oklch(0.2 0.01 260);
-  --muted-foreground: oklch(0.68 0.012 250);
+  --muted-foreground: oklch(0.76 0.014 250);
 
   --accent: oklch(0.23 0.01 260);
   --accent-foreground: oklch(0.96 0.005 85);
@@ -85,7 +85,7 @@
   --destructive: oklch(0.62 0.2 25);
   --destructive-foreground: oklch(0.97 0.01 90);
 
-  --border: oklch(0.26 0.01 260);
+  --border: oklch(0.32 0.018 255);
   --input: oklch(1 0 0 / 0.12);
   --ring: oklch(0.64 0.18 245);
 
@@ -116,11 +116,47 @@
     inset 0 1px 0 color-mix(in oklab, var(--blueprint-ink) 15%, transparent);
   --gradient-flux: var(--flux);
   --gradient-ink: var(--background);
+
+  --scene-light: color-mix(in oklab, var(--flux) 26%, transparent);
+  --scene-warm: color-mix(in oklab, var(--telemetry) 18%, transparent);
+  --arch-line: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --arch-accent: color-mix(in oklab, var(--telemetry) 60%, transparent);
+  --metal-glow: color-mix(in oklab, var(--flux-soft) 70%, transparent);
+  --hero-letter-glow: color-mix(in oklab, var(--foreground) 38%, transparent);
+  --hero-light-glow: color-mix(in oklab, var(--flux-soft) 48%, transparent);
+  --signature-red: oklch(0.66 0.23 27);
+  --signature-mask: oklch(1 0 0);
 }
 
-.dark {
-  --background: oklch(0.13 0.008 260);
-  --foreground: oklch(0.96 0.005 85);
+.light {
+  --background: oklch(0.965 0.008 85);
+  --foreground: oklch(0.2 0.02 255);
+  --card: oklch(0.99 0.004 85);
+  --card-foreground: oklch(0.2 0.02 255);
+  --popover: oklch(0.99 0.004 85);
+  --popover-foreground: oklch(0.2 0.02 255);
+  --primary: oklch(0.52 0.18 250);
+  --primary-foreground: oklch(0.98 0.003 85);
+  --secondary: oklch(0.92 0.01 85);
+  --secondary-foreground: oklch(0.2 0.02 255);
+  --muted: oklch(0.92 0.01 85);
+  --muted-foreground: oklch(0.45 0.02 255);
+  --accent: oklch(0.9 0.012 85);
+  --accent-foreground: oklch(0.2 0.02 255);
+  --border: oklch(0.85 0.012 85);
+  --input: oklch(0.2 0.02 255 / 0.14);
+  --ring: oklch(0.52 0.18 250);
+  --flux: oklch(0.52 0.18 250);
+  --flux-soft: oklch(0.62 0.12 250);
+  --telemetry: oklch(0.62 0.15 55);
+  --ink: oklch(0.35 0.03 255);
+  --nav-glass: color-mix(in oklab, var(--card) 30%, transparent);
+  --nav-edge: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --scene-light: color-mix(in oklab, var(--flux) 16%, transparent);
+  --scene-warm: color-mix(in oklab, var(--telemetry) 16%, transparent);
+  --metal-glow: color-mix(in oklab, var(--flux) 45%, transparent);
+  --hero-letter-glow: color-mix(in oklab, var(--flux) 18%, transparent);
+  --hero-light-glow: color-mix(in oklab, var(--flux-soft) 24%, transparent);
 }
 
 @layer base {
@@ -643,7 +679,7 @@
   transform: translateY(70px);
   transition: opacity 1s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.flux-new-age[data-revealed="true"] .new-age-intro { opacity: 1; transform: none; }
+.new-age-wrap[data-revealed="true"] .new-age-intro { opacity: 1; transform: none; }
 .new-age-heading { font-size: 48px; line-height: 1.2; max-width: 760px; }
 .new-age-metallic { display: block; width: min(100%, 650px); height: 210px; margin-top: 16px; }
 .new-age-fallback { font-family: var(--font-sans); font-size: 96px; font-weight: 700; }
@@ -687,7 +723,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   .blueprint-detail { max-width: 720px; width: 100%; }
 }
 @media (max-width: 767px) {
-  .flux-new-age { min-height: 480px; padding: 80px 0; }
+  
   .new-age-heading { font-size: 32px; }
   .new-age-metallic { height: 150px; margin-top: 8px; }
   .new-age-fallback { font-size: 64px; }
@@ -701,4 +737,131 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 @media (prefers-reduced-motion: reduce) {
   .new-age-intro { opacity: 1; transform: none; }
   .blueprint-layer-grid, .blueprint-layer-outline { animation: none; }
+}
+
+/* ---- Cinematic scenes ---- */
+body {
+  background-image:
+    radial-gradient(60vw 50vh at 15% 0%, var(--scene-light), transparent 70%),
+    radial-gradient(50vw 40vh at 90% 60%, var(--scene-warm), transparent 70%);
+  background-attachment: fixed;
+}
+.cinema-scene {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+  --vis: 1;
+}
+.cinema-scene > .scene-content {
+  opacity: var(--vis);
+  transform: translateY(calc((1 - var(--vis)) * 60px)) scale(calc(0.96 + var(--vis) * 0.04));
+  filter: blur(calc((1 - var(--vis)) * 8px));
+  will-change: opacity, transform;
+}
+.cinema-scene::before {
+  content: "";
+  position: absolute;
+  inset: 10% 15%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--scene-light), transparent);
+  opacity: calc(var(--vis) * 0.9);
+  pointer-events: none;
+}
+.arch-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.arch-shape {
+  position: absolute;
+  top: 50%;
+  width: min(34vw, 420px);
+  height: auto;
+  stroke: var(--arch-line);
+  fill: none;
+  stroke-width: 1;
+  opacity: calc(var(--vis) * 0.95);
+}
+.arch-shape .accent { stroke: var(--arch-accent); }
+.arch-shape--left { left: 0; transform: translate(calc((var(--vis) - 1) * 70% - 30%), -50%) rotate(calc((1 - var(--vis)) * -12deg)); }
+.arch-shape--right { right: 0; transform: translate(calc((1 - var(--vis)) * 70% + 30%), -50%) rotate(calc((1 - var(--vis)) * 12deg)); }
+.flux-hero { min-height: 100svh; display: flex; align-items: center; padding-top: 6rem; padding-bottom: 3rem; }
+.flux-hero-wordmark { margin-inline: auto; }
+.flux-hero-strands { left: 0; width: 100%; }
+.flux-new-age { min-height: 100svh; padding: 0; }
+.new-age-intro { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.new-age-heading { margin-inline: auto; }
+.new-age-metallic { margin-inline: auto; transition: filter 1.6s ease 0.4s; filter: drop-shadow(0 0 0 transparent); }
+.new-age-wrap[data-revealed="true"] .new-age-metallic {
+  filter: drop-shadow(0 0 28px var(--metal-glow)) drop-shadow(0 0 70px var(--metal-glow));
+  animation: metal-pulse 4s ease-in-out 2s infinite alternate;
+}
+@keyframes metal-pulse { to { filter: drop-shadow(0 0 18px var(--metal-glow)) drop-shadow(0 0 40px var(--metal-glow)); } }
+/* Liquid glass: stronger edge warp, clear centre, frost behind text */
+.flux-nav-glass.glass-surface { box-shadow: var(--nav-shadow), inset 0 0 18px color-mix(in oklab, var(--foreground) 16%, transparent), inset 0 0 2px color-mix(in oklab, var(--foreground) 40%, transparent); }
+.flux-nav-frost {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--background) 35%, transparent);
+  backdrop-filter: blur(10px);
+}
+.light .blueprint-section { --blueprint: oklch(0.42 0.11 245); }
+@media (prefers-reduced-motion: reduce) {
+  .cinema-scene { --vis: 1 !important; }
+  .new-age-metallic { animation: none !important; }
+}
+.flux-hero > .scene-content { filter: none; width: 100%; }
+.new-age-wrap { width: 100%; }
+
+/* Light follows the letter edges, without washing out the wordmark. */
+.flux-hero-wordmark canvas {
+  filter: drop-shadow(0 0 12px var(--hero-letter-glow)) drop-shadow(0 0 38px var(--hero-light-glow));
+}
+.flux-nav-mark { animation: flux-mark-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes flux-mark-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(0.88); }
+  to { opacity: 1; transform: none; }
+}
+.flux-signature {
+  position: relative;
+  height: 165svh;
+  --signature-line: 0;
+  --signature-outline: 0;
+  --signature-fl: 0;
+  --signature-u: 0;
+  --signature-x: 0;
+  --signature-finish: 0;
+}
+.flux-signature-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 88px 24px 48px;
+}
+.flux-signature-connector { width: 2px; height: 80px; margin-top: 28px; overflow: visible; }
+.flux-signature-connector path {
+  fill: none; stroke: var(--foreground); stroke-width: 1;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-line));
+}
+.flux-signature-mark { position: relative; width: min(64vw, 320px); aspect-ratio: 1; margin-top: -10px; }
+.flux-signature-drawing { display: block; width: 100%; height: 100%; overflow: visible; }
+.flux-signature-outline {
+  fill: none; stroke: var(--foreground); stroke-width: 9;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-outline));
+}
+.flux-signature-brush {
+  fill: none; stroke: var(--signature-mask); stroke-width: 62; stroke-linecap: round; stroke-linejoin: round;
+}
+.flux-signature-brush path { stroke-dasharray: 1; }
+.signature-fl { stroke-dashoffset: calc(1 - var(--signature-fl)); }
+.signature-u { stroke-dashoffset: calc(1 - var(--signature-u)); }
+.signature-x { stroke-dashoffset: calc(1 - var(--signature-x)); }
+.flux-signature-ink { fill: var(--signature-red); }
+.flux-signature-finished { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--signature-finish); }
+@media (prefers-reduced-motion: reduce) {
+  .flux-signature { height: auto; }
+  .flux-signature-stage { position: relative; height: auto; min-height: 600px; }
 }

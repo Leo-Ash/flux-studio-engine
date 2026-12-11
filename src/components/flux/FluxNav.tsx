@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "./useTheme";
 import GlassSurface from "@/components/react-bits/GlassSurface";
 import GooeyNav from "@/components/react-bits/GooeyNav";
 import { Button } from "@/components/ui/button";
+import darkLogo from "@/assets/flux-cutout-dark.png.asset.json";
+import lightLogo from "@/assets/flux-cutout-light.png.asset.json";
 
 const items = [
   { label: "Home", href: `${import.meta.env.BASE_URL}#home` },
@@ -17,6 +20,7 @@ export function FluxNav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [pillColor, setPillColor] = useState("");
+  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     const canvas = document.createElement("canvas");
@@ -30,7 +34,7 @@ export function FluxNav() {
     context.fillRect(0, 0, 1, 1);
     const pixel = context.getImageData(0, 0, 1, 1).data;
     setPillColor(`rgb(${pixel[0]}, ${pixel[1]}, ${pixel[2]})`);
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,21 +57,43 @@ export function FluxNav() {
         width="100%"
         height={58}
         borderRadius={30}
-        distortionScale={scrolled ? -65 : -50}
-        displace={0.5}
+        distortionScale={scrolled ? -150 : -120}
+        displace={0.8}
+        borderWidth={0.16}
+        blur={8}
+        opacity={0.9}
+        saturation={1.6}
         greenOffset={0}
         blueOffset={0}
         backgroundOpacity={0.02}
         className="flux-nav-glass pointer-events-auto max-w-5xl"
       >
-        <div className="flex w-full items-center justify-between gap-4 px-5">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="text-base font-semibold text-foreground">
-              FluX<span className="ml-1 text-telemetry">.</span>
-            </span>
-          </Link>
+        <div className="flex w-full items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            className="flux-nav-mark h-10 w-10 shrink-0 overflow-hidden rounded-lg p-0"
+          >
+            <Link to="/" aria-label="Flux Studios home">
+              <img
+                src={darkLogo.url}
+                alt=""
+                className="block h-10 w-10 object-contain [.light_&]:hidden"
+                width={40}
+                height={40}
+              />
+              <img
+                src={lightLogo.url}
+                alt=""
+                className="hidden h-10 w-10 object-contain [.light_&]:block"
+                width={40}
+                height={40}
+              />
+            </Link>
+          </Button>
 
-          <div className="hidden md:block">
+          <div className="flux-nav-frost hidden md:block">
             <GooeyNav
               items={items}
               activeIndex={active}
@@ -84,11 +110,20 @@ export function FluxNav() {
               gooeyness={0.4}
             />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggle}
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              className="flux-nav-frost h-9 w-9 shrink-0"
+            >
+              {theme === "light" ? <Moon /> : <Sun />}
+            </Button>
             <Button
               asChild
               variant="ghost"
-              className="h-8 px-0 text-xs hover:bg-transparent hover:text-flux"
+              className="flux-nav-frost h-8 px-4 text-xs hover:bg-transparent hover:text-flux"
             >
               <Link to="/start" search={{ package: "premium" } as never}>
                 Start a project
