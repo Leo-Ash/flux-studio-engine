@@ -73,7 +73,7 @@ export function FluxNav() {
             asChild
             variant="ghost"
             size="icon"
-            className="flux-nav-mark h-10 w-10 shrink-0 overflow-hidden rounded-lg p-0"
+            className="flux-nav-mark h-10 w-10 shrink-0 overflow-hidden rounded-lg border-0 p-0 shadow-none outline-none hover:bg-transparent focus-visible:ring-0 focus-visible:outline-none"
           >
             <Link to="/" aria-label="Flux Studios home">
               <img

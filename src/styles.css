@@ -528,8 +528,28 @@
   position: relative;
   transform: rotateX(var(--scene-tilt, 0deg)) rotateY(-3deg);
   transform-style: preserve-3d;
-  transition: transform 0.35s ease-out;
-  animation: blueprint-arrive 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.16s linear;
+  min-height: 270px;
+}
+.blueprint-scene-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.55s;
+  pointer-events: none;
+}
+.blueprint-scene-layer[data-active="true"] {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+  pointer-events: auto;
 }
 .blueprint-example-card {
   min-height: 270px;
@@ -816,6 +836,14 @@ body {
   filter: drop-shadow(0 0 12px var(--hero-letter-glow)) drop-shadow(0 0 38px var(--hero-light-glow));
 }
 .flux-nav-mark { animation: flux-mark-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.flux-nav-mark,
+.flux-nav-mark:hover,
+.flux-nav-mark:focus-visible {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
 @keyframes flux-mark-enter {
   from { opacity: 0; transform: translateY(-8px) scale(0.88); }
   to { opacity: 1; transform: none; }
@@ -829,6 +857,10 @@ body {
   --signature-u: 0;
   --signature-x: 0;
   --signature-finish: 0;
+  --signature-reveal: 0;
+  --signature-text-y: 18px;
+  --signature-mark-y: 28px;
+  --signature-scale: 0.96;
 }
 .flux-signature-stage {
   position: sticky;
@@ -841,12 +873,24 @@ body {
   align-items: center;
   padding: 88px 24px 48px;
 }
+.flux-signature-stage > p {
+  opacity: var(--signature-reveal);
+  transform: translateY(var(--signature-text-y));
+}
 .flux-signature-connector { width: 2px; height: 80px; margin-top: 28px; overflow: visible; }
 .flux-signature-connector path {
   fill: none; stroke: var(--foreground); stroke-width: 1;
   stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-line));
 }
-.flux-signature-mark { position: relative; width: min(64vw, 320px); aspect-ratio: 1; margin-top: -10px; }
+.flux-signature-mark {
+  position: relative;
+  width: min(64vw, 320px);
+  aspect-ratio: 1;
+  margin-top: -10px;
+  opacity: var(--signature-reveal);
+  transform: translateY(var(--signature-mark-y)) scale(var(--signature-scale));
+  transform-origin: center;
+}
 .flux-signature-drawing { display: block; width: 100%; height: 100%; overflow: visible; }
 .flux-signature-outline {
   fill: none; stroke: var(--foreground); stroke-width: 9;

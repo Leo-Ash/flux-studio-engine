@@ -12,20 +12,31 @@ export function FluxSignature() {
     if (!section) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let currentProgress = reduced.matches ? 1 : 0;
+    let targetProgress = currentProgress;
+
+    const ease = (value: number) => value * value * (3 - 2 * value);
     const update = () => {
       frame = 0;
       const rect = section.getBoundingClientRect();
-      const progress = reduced.matches
-        ? 1
-        : Math.max(
-            0,
-            Math.min(
-              1,
-              (window.innerHeight * 0.72 - rect.top) / (rect.height - window.innerHeight * 0.28),
-            ),
-          );
+      const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
+      targetProgress = reduced.matches ? 1 : Math.max(0, Math.min(1, -rect.top / scrollRange));
+      const delta = targetProgress - currentProgress;
+      if (!reduced.matches && Math.abs(delta) > 0.0001) {
+        currentProgress += delta * 0.14;
+        frame = requestAnimationFrame(update);
+      } else {
+        currentProgress = targetProgress;
+      }
+
+      const progress = currentProgress;
       const phase = (start: number, end: number) =>
-        Math.max(0, Math.min(1, (progress - start) / (end - start)));
+        ease(Math.max(0, Math.min(1, (progress - start) / (end - start))));
+      const reveal = phase(0.02, 0.16);
+      section.style.setProperty("--signature-reveal", String(reveal));
+      section.style.setProperty("--signature-text-y", `${(1 - reveal) * 18}px`);
+      section.style.setProperty("--signature-mark-y", `${(1 - reveal) * 28}px`);
+      section.style.setProperty("--signature-scale", String(0.96 + reveal * 0.04));
       section.style.setProperty("--signature-line", String(phase(0, 0.22)));
       section.style.setProperty("--signature-outline", String(phase(0.12, 0.5)));
       section.style.setProperty("--signature-fl", String(phase(0.3, 0.7)));
@@ -36,7 +47,7 @@ export function FluxSignature() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    update();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     reduced.addEventListener("change", schedule);

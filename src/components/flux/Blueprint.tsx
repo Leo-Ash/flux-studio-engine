@@ -116,6 +116,7 @@ export function Blueprint() {
   const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const lastScrollIndex = useRef(-1);
+  const smoothProgress = useRef(0);
   const reduce = usePrefersReducedMotion();
   const example = examples[active] ?? examples[0];
 
@@ -123,22 +124,32 @@ export function Blueprint() {
     const section = sectionRef.current;
     if (!section || reduce) return;
     let frame = 0;
+    let targetProgress = 0;
     const update = () => {
       frame = 0;
       if (window.innerWidth < 1024 || window.innerHeight < 760) return;
       const rect = section.getBoundingClientRect();
-      const progress = Math.min(
+      targetProgress = Math.min(
         1,
         Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight)),
       );
-      const position = Math.min(examples.length - 1, progress * examples.length);
-      const next = Math.floor(position);
+      const delta = targetProgress - smoothProgress.current;
+      if (Math.abs(delta) > 0.0001) {
+        smoothProgress.current += delta * 0.12;
+        frame = requestAnimationFrame(update);
+      } else {
+        smoothProgress.current = targetProgress;
+      }
+
+      const progress = smoothProgress.current;
+      const position = Math.min(examples.length - 1, progress * (examples.length - 1));
+      const next = Math.round(position);
       if (next !== lastScrollIndex.current) {
         lastScrollIndex.current = next;
         setActive(next);
       }
       section.style.setProperty("--draft-progress", progress.toFixed(3));
-      section.style.setProperty("--scene-tilt", `${(position - next - 0.5) * 5}deg`);
+      section.style.setProperty("--scene-tilt", `${Math.sin(position * Math.PI) * 2.5}deg`);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -219,8 +230,17 @@ export function Blueprint() {
                     <path d="M80 410H680M80 402V418M680 402V418" className="blueprint-dimension" />
                   </g>
                 </svg>
-                <div className="blueprint-scene-surface" key={active}>
-                  <ExamplePreview active={active} />
+                <div className="blueprint-scene-surface">
+                  {examples.map((item, index) => (
+                    <div
+                      key={item.name}
+                      className="blueprint-scene-layer"
+                      data-active={active === index}
+                      aria-hidden={active !== index}
+                    >
+                      <ExamplePreview active={index} />
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="blueprint-caption" aria-live="polite">
