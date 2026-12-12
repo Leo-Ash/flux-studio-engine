@@ -51,7 +51,7 @@ export function PricingCard({ tier }: { tier: Tier }) {
           className="mt-6 h-auto whitespace-normal px-4 py-3"
         >
           <Link to="/start" search={{ package: tier.id } as never}>
-            Request your concept
+            Request your free demo
           </Link>
         </Button>
       </div>

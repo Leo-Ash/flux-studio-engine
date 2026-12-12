@@ -31,3 +31,5 @@
 - Mount the metallic entrance only when its dedicated below-hero section enters view; this preserves the introduction until the visitor reaches it.
 - Keep inquiry validation in a browser-safe pure module with tests; run it after the short visual transition and never persist intermediate steps.
 - Trace the closing signature from the supplied logo silhouette and drive its sequential SVG masks with scroll progress; this preserves the actual mark and supports reversible, reduced-motion-safe drawing.
+- Drive blueprint previews and the controlled wheel from the same fractional scroll position, without stacked easing; this keeps them connected and prevents delayed selection feedback.
+- Render navigation from the traced central silhouette and keep the closing mark in one SVG throughout its reveal; this removes the unwanted nav border and avoids mismatched image crossfades.

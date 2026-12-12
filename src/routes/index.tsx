@@ -17,13 +17,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Flux Studios designs and builds premium, high-performance websites. Every project starts with a free discovery call and a personalized homepage concept — you only pay once you love the direction.",
+          "After a free discovery call, explore your complete custom website demo for free. Pay once only if you like it, with lifetime site care from Flux Studios.",
       },
       { property: "og:title", content: "Flux Studios — Premium Web Design Studio" },
       {
         property: "og:description",
         content:
-          "See your future website before you spend a dollar. A free concept, no deposit, no obligation.",
+          "Explore your complete interactive website demo for free after a discovery call. No deposit. Pay only if you like it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,7 +41,7 @@ const tiers: Tier[] = [
     price: "Essential",
     priceNote: "single-page site",
     features: [
-      "Free custom homepage concept",
+      "Free complete website demo",
       "Conversion-focused single page",
       "Mobile-perfect, fast by default",
       "Contact & inquiry capture",
@@ -98,8 +98,8 @@ const steps: Step[] = [
   },
   {
     n: "04",
-    t: "Receive a personalized demo",
-    d: "An original concept designed around your brand and industry — not a template with your logo dropped in.",
+    t: "Explore your website for free",
+    d: "After the call, receive a complete interactive website demo built around your business. Click through every page before paying anything.",
   },
   {
     n: "05",
@@ -109,7 +109,7 @@ const steps: Step[] = [
   {
     n: "06",
     t: "Approve and launch",
-    d: "Only when you love it do we refine, optimize, connect your domain, and ship. Payment begins here — not before.",
+    d: "Pay once, only if you like your demo. Then we refine the details, connect your domain, launch your site, and take care of it for a lifetime.",
   },
 ];
 
@@ -127,26 +127,33 @@ function Index() {
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <Reveal>
             <h2 className="text-4xl leading-tight text-foreground md:text-5xl">
-              Trust should be earned first.
+              Your website. Completely{" "}
+              <span className="chalk-free">
+                free.
+                <svg viewBox="0 0 230 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M212 17C175 1 75 3 28 17C-3 27 4 69 27 82C65 104 183 94 215 78C242 64 230 29 209 19M24 86C77 80 158 86 205 81" />
+                  <path d="M207 12C166 0 63 9 21 25M29 90C91 96 164 89 209 83" />
+                </svg>
+              </span>
             </h2>
             <GradientDivider className="mt-8 max-w-[60%]" />
           </Reveal>
           <Reveal delay={120}>
             <div className="space-y-8 text-lg leading-relaxed text-muted-foreground">
               <p>
-                We don't ask you to trust screenshots, portfolios, or promises. Every project begins
-                with a free discovery process — a short call, then a website designed specifically
-                for your business, at no cost.
+                Hop on a free discovery call. Then we'll create a complete interactive website demo
+                for your business — entirely free to look at, click through, and share.
               </p>
               <p className="text-foreground">
-                You're not paying us to see an idea. You pay only when you decide you want that
-                website built, polished, and working for you.
+                No deposit. No payment to see it. You only pay if you like it and want to launch.
+                Pay once, and we'll take care of your site for a lifetime, supporting its visibility
+                in Google search results and AI recommendations.
               </p>
               <div className="grid gap-6 pt-4 sm:grid-cols-3">
                 {[
-                  ["Trust", "Our work earns your confidence — not a deposit."],
-                  ["Speed", "Fast to load, fast to launch."],
-                  ["Value", "Design that pays for itself."],
+                  ["Discover", "A free call to understand your business."],
+                  ["Explore", "Your complete website demo, at no cost."],
+                  ["Decide", "Pay only if you like it. No obligation."],
                 ].map(([t, d]) => (
                   <div key={t} className="border-t border-border pt-5">
                     <div className="text-sm font-semibold text-foreground">{t}</div>
@@ -184,12 +191,12 @@ function Index() {
           </Reveal>
           <Reveal delay={100}>
             <p className="text-base leading-relaxed text-muted-foreground">
-              A conversation first. Then an original homepage concept, designed around your
-              business. Explore it. Share it. Take your time. If the direction isn't right, you pay
-              nothing.
+              A free discovery call first. Then your complete interactive website demo, designed
+              around your business. Explore every page. Share it. Take your time. If it isn't right,
+              you pay nothing.
             </p>
             <p className="mt-5 text-base leading-relaxed text-foreground">
-              Only when you love it do we refine every detail and build the complete experience.
+              Only if you like it do you pay once to launch, with lifetime site care included.
             </p>
             <div className="mt-8">
               <MagneticLink to="/start" search={{ package: "premium" }} variant="ghost">
@@ -209,8 +216,8 @@ function Index() {
                 Choose a starting point.
               </h2>
               <p className="mt-5 text-muted-foreground">
-                Every path begins with a free homepage concept. Pick the scope that fits — we'll
-                refine it together on the call.
+                Every path includes a complete website demo, free to explore after your discovery
+                call. Pick the scope that fits — you only pay if you like what we create.
               </p>
             </div>
           </Reveal>
@@ -234,11 +241,11 @@ function Index() {
                 <br />a better first impression.
               </h2>
               <p className="mt-6 text-sm text-muted-foreground">
-                Your custom concept is on us. The next move is yours.
+                Your complete website demo is free to explore. Pay only if you like it.
               </p>
             </div>
             <MagneticLink to="/start" search={{ package: "premium" }}>
-              Start your free concept
+              Start your free demo
             </MagneticLink>
           </div>
         </Reveal>

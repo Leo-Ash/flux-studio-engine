@@ -59,8 +59,8 @@ export function NewAge() {
             </span>
           </h2>
           <p className="new-age-support max-w-lg text-base leading-relaxed text-muted-foreground">
-            A sharper presence. A stronger first impression. A website ready for the way your next
-            customer discovers you.
+            Get a custom website demo before you pay a dime. After your discovery call, explore your
+            complete interactive website for free. Pay once, only if you like it.
           </p>
         </div>
       </div>

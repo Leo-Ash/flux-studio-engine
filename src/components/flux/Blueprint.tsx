@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import OptionWheel from "@/components/react-bits/OptionWheel";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "./useHydrated";
+import { scrollProgress } from "./scroll-progress";
 
 const examples = [
   {
@@ -114,9 +115,9 @@ function ExamplePreview({ active }: { active: number }) {
 
 export function Blueprint() {
   const [active, setActive] = useState(0);
+  const [position, setPosition] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const lastScrollIndex = useRef(-1);
-  const smoothProgress = useRef(0);
   const reduce = usePrefersReducedMotion();
   const example = examples[active] ?? examples[0];
 
@@ -124,32 +125,31 @@ export function Blueprint() {
     const section = sectionRef.current;
     if (!section || reduce) return;
     let frame = 0;
-    let targetProgress = 0;
     const update = () => {
       frame = 0;
-      if (window.innerWidth < 1024 || window.innerHeight < 760) return;
-      const rect = section.getBoundingClientRect();
-      targetProgress = Math.min(
-        1,
-        Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight)),
-      );
-      const delta = targetProgress - smoothProgress.current;
-      if (Math.abs(delta) > 0.0001) {
-        smoothProgress.current += delta * 0.12;
-        frame = requestAnimationFrame(update);
-      } else {
-        smoothProgress.current = targetProgress;
+      if (window.innerWidth < 1024 || window.innerHeight < 760) {
+        section.querySelectorAll<HTMLElement>(".blueprint-scene-layer").forEach((layer) => {
+          layer.style.removeProperty("--layer-opacity");
+          layer.style.removeProperty("--layer-y");
+        });
+        return;
       }
-
-      const progress = smoothProgress.current;
+      const rect = section.getBoundingClientRect();
+      const progress = scrollProgress(rect.top, rect.height, window.innerHeight);
       const position = Math.min(examples.length - 1, progress * (examples.length - 1));
+      setPosition(position);
       const next = Math.round(position);
       if (next !== lastScrollIndex.current) {
         lastScrollIndex.current = next;
         setActive(next);
       }
       section.style.setProperty("--draft-progress", progress.toFixed(3));
-      section.style.setProperty("--scene-tilt", `${Math.sin(position * Math.PI) * 2.5}deg`);
+      section.style.setProperty("--scene-tilt", `${Math.sin(position * Math.PI) * 1.5}deg`);
+      section.querySelectorAll<HTMLElement>(".blueprint-scene-layer").forEach((layer, index) => {
+        const distance = index - position;
+        layer.style.setProperty("--layer-opacity", String(Math.max(0, 1 - Math.abs(distance))));
+        layer.style.setProperty("--layer-y", `${distance * 28}px`);
+      });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -161,8 +161,26 @@ export function Blueprint() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      section.querySelectorAll<HTMLElement>(".blueprint-scene-layer").forEach((layer) => {
+        layer.style.removeProperty("--layer-opacity");
+        layer.style.removeProperty("--layer-y");
+      });
     };
   }, [reduce]);
+
+  const selectExample = (index: number) => {
+    const section = sectionRef.current;
+    if (section && !reduce && window.innerWidth >= 1024 && window.innerHeight >= 760) {
+      const top = window.scrollY + section.getBoundingClientRect().top;
+      window.scrollTo({
+        top: top + (index / (examples.length - 1)) * (section.offsetHeight - window.innerHeight),
+        behavior: "smooth",
+      });
+    } else {
+      setActive(index);
+      setPosition(index);
+    }
+  };
 
   return (
     <section ref={sectionRef} id="blueprint" className="blueprint-section blueprint-story relative">
@@ -179,8 +197,9 @@ export function Blueprint() {
                 <OptionWheel
                   items={wheelItems}
                   selected={active}
+                  position={position}
                   defaultSelected={0}
-                  onChange={setActive}
+                  onChange={selectExample}
                   textColor="var(--blueprint-ink)"
                   activeColor="var(--telemetry)"
                   fontSize={1.55}
@@ -204,7 +223,7 @@ export function Blueprint() {
                     variant="ghost"
                     role="tab"
                     aria-selected={active === index}
-                    onClick={() => setActive(index)}
+                    onClick={() => selectExample(index)}
                     className="blueprint-mobile-tab"
                   >
                     {item.name}
@@ -237,6 +256,7 @@ export function Blueprint() {
                       className="blueprint-scene-layer"
                       data-active={active === index}
                       aria-hidden={active !== index}
+                      inert={active !== index}
                     >
                       <ExamplePreview active={index} />
                     </div>

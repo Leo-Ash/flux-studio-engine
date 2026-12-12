@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef } from "react";
-import darkMark from "@/assets/flux-cutout-dark.png.asset.json";
-import lightMark from "@/assets/flux-cutout-light.png.asset.json";
 import { signatureSilhouette } from "./signature-paths";
+import { revealPhase, scrollProgress } from "./scroll-progress";
 
 export function FluxSignature() {
   const ref = useRef<HTMLElement>(null);
@@ -12,42 +11,29 @@ export function FluxSignature() {
     if (!section) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    let currentProgress = reduced.matches ? 1 : 0;
-    let targetProgress = currentProgress;
-
-    const ease = (value: number) => value * value * (3 - 2 * value);
     const update = () => {
       frame = 0;
       const rect = section.getBoundingClientRect();
-      const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
-      targetProgress = reduced.matches ? 1 : Math.max(0, Math.min(1, -rect.top / scrollRange));
-      const delta = targetProgress - currentProgress;
-      if (!reduced.matches && Math.abs(delta) > 0.0001) {
-        currentProgress += delta * 0.14;
-        frame = requestAnimationFrame(update);
-      } else {
-        currentProgress = targetProgress;
-      }
-
-      const progress = currentProgress;
-      const phase = (start: number, end: number) =>
-        ease(Math.max(0, Math.min(1, (progress - start) / (end - start))));
-      const reveal = phase(0.02, 0.16);
+      const progress = reduced.matches
+        ? 1
+        : scrollProgress(rect.top, rect.height, window.innerHeight);
+      const phase = (start: number, end: number) => revealPhase(progress, start, end);
+      const reveal = phase(0, 0.1);
       section.style.setProperty("--signature-reveal", String(reveal));
       section.style.setProperty("--signature-text-y", `${(1 - reveal) * 18}px`);
       section.style.setProperty("--signature-mark-y", `${(1 - reveal) * 28}px`);
       section.style.setProperty("--signature-scale", String(0.96 + reveal * 0.04));
-      section.style.setProperty("--signature-line", String(phase(0, 0.22)));
-      section.style.setProperty("--signature-outline", String(phase(0.12, 0.5)));
-      section.style.setProperty("--signature-fl", String(phase(0.3, 0.7)));
-      section.style.setProperty("--signature-u", String(phase(0.55, 0.8)));
-      section.style.setProperty("--signature-x", String(phase(0.7, 0.95)));
-      section.style.setProperty("--signature-finish", String(phase(0.93, 1)));
+      section.style.setProperty("--signature-line", String(phase(0.08, 0.25)));
+      section.style.setProperty("--signature-outline", String(phase(0.22, 0.85)));
+      section.style.setProperty("--signature-fl", String(phase(0.25, 0.52)));
+      section.style.setProperty("--signature-u", String(phase(0.52, 0.68)));
+      section.style.setProperty("--signature-x", String(phase(0.68, 0.88)));
+      section.style.setProperty("--signature-finish", String(phase(0.88, 0.96)));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    schedule();
+    update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     reduced.addEventListener("change", schedule);
@@ -76,17 +62,17 @@ export function FluxSignature() {
                   <path
                     className="signature-fl"
                     pathLength="1"
-                    d="M135 60 H90 Q72 60 72 87 V240 Q72 265 98 265 H182 Q215 265 215 239 Q215 207 180 207 H123 M72 110 H128"
+                    d="M137 57 H91 Q72 57 72 80 V110 H131 M72 110 V243 Q72 265 97 265 H186 Q213 265 213 235 Q213 203 187 203 H122"
                   />
                   <path
                     className="signature-u"
                     pathLength="1"
-                    d="M167 55 L162 91 Q164 119 198 126"
+                    d="M168 49 L161 87 Q160 109 183 118"
                   />
                   <path
                     className="signature-x"
                     pathLength="1"
-                    d="M252 58 L145 180 M183 118 Q245 128 229 184"
+                    d="M250 49 L141 187 M194 116 Q239 116 236 146 L228 187"
                   />
                 </g>
               </mask>
@@ -101,21 +87,8 @@ export function FluxSignature() {
               pathLength="1"
             />
             <path className="flux-signature-ink" d={signatureSilhouette} mask={`url(#${maskId})`} />
+            <path className="flux-signature-ink flux-signature-complete" d={signatureSilhouette} />
           </svg>
-          <img
-            src={darkMark.url}
-            alt="Flux Studios"
-            width="320"
-            height="320"
-            className="flux-signature-finished block [.light_&]:hidden"
-          />
-          <img
-            src={lightMark.url}
-            alt="Flux Studios"
-            width="320"
-            height="320"
-            className="flux-signature-finished hidden [.light_&]:block"
-          />
         </div>
       </div>
     </section>

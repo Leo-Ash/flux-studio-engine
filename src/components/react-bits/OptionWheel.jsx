@@ -1,31 +1,32 @@
-'use client';
+"use client";
 
-import { useRef, useState, useCallback, useEffect } from 'react';
-import './OptionWheel.css';
+import { useRef, useState, useCallback, useEffect } from "react";
+import "./OptionWheel.css";
 
 const DEFAULT_ITEMS = [
-  'Ambient',
-  'House',
-  'Techno',
-  'Jazz',
-  'Lo-Fi',
-  'Synthwave',
-  'Trance',
-  'Funk',
-  'Disco',
-  'Hip-Hop',
-  'Chillwave',
-  'Drum & Bass'
+  "Ambient",
+  "House",
+  "Techno",
+  "Jazz",
+  "Lo-Fi",
+  "Synthwave",
+  "Trance",
+  "Funk",
+  "Disco",
+  "Hip-Hop",
+  "Chillwave",
+  "Drum & Bass",
 ];
 
 const OptionWheel = ({
   items = DEFAULT_ITEMS,
   defaultSelected = 3,
   selected,
+  position,
   onChange,
-  textColor = 'var(--muted-foreground)',
-  activeColor = 'var(--foreground)',
-  side = 'left',
+  textColor = "var(--muted-foreground)",
+  activeColor = "var(--foreground)",
+  side = "left",
   fontSize = 3,
   spacing = 1.4,
   curve = 1,
@@ -37,9 +38,9 @@ const OptionWheel = ({
   inset = 80,
   loop = false,
   draggable = true,
-  soundUrl = '',
+  soundUrl = "",
   soundVolume = 0.5,
-  className = ''
+  className = "",
 }) => {
   const rootRef = useRef(null);
   const itemRefs = useRef([]);
@@ -54,7 +55,7 @@ const OptionWheel = ({
   const dragRef = useRef(null);
   const dragMovedRef = useRef(false);
   const audioRef = useRef(null);
-  const audioUrlRef = useRef('');
+  const audioUrlRef = useRef("");
   const lastTickRef = useRef(0);
   const [selectedIndex, setSelectedIndex] = useState(defaultSelected);
   const [isDragging, setIsDragging] = useState(false);
@@ -76,13 +77,13 @@ const OptionWheel = ({
     smoothing,
     draggable,
     soundUrl,
-    soundVolume
+    soundVolume,
   };
 
   // Single rAF loop that eases the wheel position toward its target with
   // frame-rate independent exponential smoothing, then lays every option out
   // along the curve based on its distance from the current position.
-  const runFrame = useCallback(now => {
+  const runFrame = useCallback((now) => {
     const dt = Math.min((now - lastRef.current) / 1000, 0.05);
     lastRef.current = now;
     const cfg = cfgRef.current;
@@ -98,7 +99,7 @@ const OptionWheel = ({
 
     const els = itemRefs.current;
     const n = cfg.count;
-    const mirror = cfg.side === 'right' ? -1 : 1;
+    const mirror = cfg.side === "right" ? -1 : 1;
     // Options sit on a circle whose radius keeps the arc length between two
     // neighbors equal to one row height, so tilt controls how tightly it curls.
     const tiltRad = (cfg.tilt * Math.PI) / 180;
@@ -123,8 +124,8 @@ const OptionWheel = ({
       }
       el.style.transform = `translate(${x.toFixed(2)}px, calc(${y.toFixed(2)}px - 50%)) rotate(${rot.toFixed(3)}deg)`;
       el.style.opacity = String(Math.max(cfg.minOpacity, 1 - dist * cfg.fade));
-      el.style.filter = cfg.blur > 0 ? `blur(${(dist * cfg.blur).toFixed(2)}px)` : 'none';
-      el.style.setProperty('--ow-p', Math.max(0, 1 - Math.min(dist, 1)).toFixed(4));
+      el.style.filter = cfg.blur > 0 ? `blur(${(dist * cfg.blur).toFixed(2)}px)` : "none";
+      el.style.setProperty("--ow-p", Math.max(0, 1 - Math.min(dist, 1)).toFixed(4));
     }
 
     rafRef.current = settled ? null : requestAnimationFrame(runFrame);
@@ -148,7 +149,7 @@ const OptionWheel = ({
     lastTickRef.current = now;
     if (!audioRef.current || audioUrlRef.current !== soundUrl) {
       audioRef.current = new Audio(soundUrl);
-      audioRef.current.preload = 'auto';
+      audioRef.current.preload = "auto";
       audioUrlRef.current = soundUrl;
     }
     const audio = audioRef.current;
@@ -173,10 +174,10 @@ const OptionWheel = ({
       }
       startLoop();
     },
-    [startLoop, playTick]
+    [startLoop, playTick],
   );
 
-  const handlePointerDown = useCallback(e => {
+  const handlePointerDown = useCallback((e) => {
     if (!cfgRef.current.draggable) return;
     dragRef.current = { y: e.clientY, start: targetRef.current, id: e.pointerId };
     dragMovedRef.current = false;
@@ -184,7 +185,7 @@ const OptionWheel = ({
   }, []);
 
   const handlePointerMove = useCallback(
-    e => {
+    (e) => {
       const drag = dragRef.current;
       if (!drag) return;
       const dy = e.clientY - drag.y;
@@ -196,7 +197,7 @@ const OptionWheel = ({
       }
       if (dragMovedRef.current) applyTarget(drag.start - dy / cfgRef.current.rowH, false);
     },
-    [applyTarget]
+    [applyTarget],
   );
 
   const handlePointerEnd = useCallback(() => {
@@ -207,7 +208,7 @@ const OptionWheel = ({
   }, [applyTarget]);
 
   const handleItemClick = useCallback(
-    index => {
+    (index) => {
       if (dragMovedRef.current) return;
       const cfg = cfgRef.current;
       const cur = targetRef.current;
@@ -218,28 +219,53 @@ const OptionWheel = ({
       }
       applyTarget(cur + d, true);
     },
-    [applyTarget]
+    [applyTarget],
   );
 
   const handleKeyDown = useCallback(
-    e => {
+    (e) => {
       let delta = null;
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') delta = -1;
-      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') delta = 1;
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") delta = -1;
+      else if (e.key === "ArrowDown" || e.key === "ArrowRight") delta = 1;
       if (delta == null) return;
       e.preventDefault();
       applyTarget(Math.round(targetRef.current) + delta, true);
     },
-    [applyTarget]
+    [applyTarget],
   );
 
   useEffect(() => {
     applyTarget(targetRef.current, false);
-  }, [items, fontSize, spacing, curve, tilt, blur, fade, minOpacity, side, loop, smoothing, applyTarget]);
+  }, [
+    items,
+    fontSize,
+    spacing,
+    curve,
+    tilt,
+    blur,
+    fade,
+    minOpacity,
+    side,
+    loop,
+    smoothing,
+    applyTarget,
+  ]);
 
   useEffect(() => {
-    if (selected != null) applyTarget(selected, true);
-  }, [selected, applyTarget]);
+    if (selected == null) return;
+    selectedRef.current = selected;
+    setSelectedIndex(selected);
+    targetRef.current = selected;
+    startLoop();
+  }, [selected, startLoop]);
+
+  useEffect(() => {
+    if (position == null) return;
+    // Scroll is already the timeline: do not add a second spring behind it.
+    targetRef.current = position;
+    posRef.current = position;
+    startLoop();
+  }, [position, startLoop]);
 
   useEffect(
     () => () => {
@@ -247,7 +273,7 @@ const OptionWheel = ({
       rafRef.current = null;
       audioRef.current?.pause();
     },
-    []
+    [],
   );
 
   return (
@@ -256,12 +282,12 @@ const OptionWheel = ({
       role="listbox"
       tabIndex={0}
       aria-label="Interactive examples"
-      className={`option-wheel${side === 'right' ? ' option-wheel--right' : ''}${isDragging ? ' option-wheel--dragging' : ''}${className ? ` ${className}` : ''}`}
+      className={`option-wheel${side === "right" ? " option-wheel--right" : ""}${isDragging ? " option-wheel--dragging" : ""}${className ? ` ${className}` : ""}`}
       style={{
-        '--ow-text-color': textColor,
-        '--ow-active-color': activeColor,
-        '--ow-font-size': `${fontSize}rem`,
-        '--ow-inset': `${inset}px`
+        "--ow-text-color": textColor,
+        "--ow-active-color": activeColor,
+        "--ow-font-size": `${fontSize}rem`,
+        "--ow-inset": `${inset}px`,
       }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -272,12 +298,12 @@ const OptionWheel = ({
       {items.map((label, index) => (
         <div
           key={`${label}-${index}`}
-          ref={el => {
+          ref={(el) => {
             itemRefs.current[index] = el;
           }}
           role="option"
           aria-selected={selectedIndex === index}
-          className={`option-wheel__item${selectedIndex === index ? ' option-wheel__item--selected' : ''}`}
+          className={`option-wheel__item${selectedIndex === index ? " option-wheel__item--selected" : ""}`}
           onClick={() => handleItemClick(index)}
         >
           {label}

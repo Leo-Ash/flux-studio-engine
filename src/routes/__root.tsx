@@ -82,13 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Flux Studios crafts high-performance, custom websites for real businesses. Start with a complimentary homepage concept — no payment until you approve.",
+          "Flux Studios crafts high-performance, custom websites for real businesses. Explore a complete website demo for free after a discovery call — pay only if you like it.",
       },
       { name: "author", content: "Flux Studios" },
       { property: "og:title", content: "Flux Studios — Premium Web Design Studio" },
       {
         property: "og:description",
-        content: "Get a complimentary custom homepage concept for your business.",
+        content:
+          "Explore your complete interactive website demo for free. Pay only if you like it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

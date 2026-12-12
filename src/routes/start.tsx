@@ -32,13 +32,14 @@ export const Route = createFileRoute("/start")({
       {
         name: "description",
         content:
-          "Tell us about your business and claim your complimentary custom homepage concept from Flux Studios.",
+          "Tell us about your business. After a discovery call, explore your complete interactive website demo for free. Pay only if you like it.",
       },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Start Your Project — Flux Studios" },
       {
         property: "og:description",
-        content: "Request your complimentary custom homepage concept from Flux Studios.",
+        content:
+          "Request your free complete website demo from Flux Studios. Pay only if you like it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -594,8 +595,8 @@ function Confirmation({
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {[
               ["We review", "Your goals & business, in detail."],
-              ["We design", "A complimentary custom homepage concept."],
-              ["You decide", "Proceed only if you love the direction."],
+              ["We design", "After your call, a complete website demo — free to explore."],
+              ["You decide", "Pay only if you like it and want to launch."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-md border border-border bg-card/30 p-5">
                 <div className="text-sm font-semibold text-foreground">{t}</div>

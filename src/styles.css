@@ -516,7 +516,9 @@
 }
 
 /* The drafting frame belongs only to the preview, never behind its text. */
-.blueprint-story { height: 340vh; }
+.blueprint-story {
+  height: 340vh;
+}
 .blueprint-sticky {
   position: sticky;
   top: 0;
@@ -533,8 +535,15 @@
   align-items: start;
   margin-top: 40px;
 }
-.blueprint-selector { min-width: 0; }
-.blueprint-wheel { height: 420px; }
+.blueprint-selector {
+  min-width: 0;
+}
+.blueprint-wheel {
+  height: 420px;
+}
+.flux-nav-symbol {
+  fill: var(--signature-red);
+}
 .blueprint-scene {
   position: relative;
   perspective: 1100px;
@@ -552,31 +561,23 @@
   position: relative;
   transform: rotateX(var(--scene-tilt, 0deg)) rotateY(-3deg);
   transform-style: preserve-3d;
-  transition: transform 0.16s linear;
-  min-height: 270px;
+  min-height: 310px;
 }
 .blueprint-scene-layer {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(14px) scale(0.985);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.55s;
+  opacity: var(--layer-opacity, 0);
+  transform: translate3d(0, var(--layer-y, 0px), 0);
   pointer-events: none;
+  will-change: opacity, transform;
 }
 .blueprint-scene-layer[data-active="true"] {
-  position: relative;
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
+  --layer-opacity: 1;
   pointer-events: auto;
 }
 .blueprint-example-card {
-  min-height: 270px;
+  min-height: 310px;
+  height: 100%;
   border: 1px solid var(--blueprint-line);
   border-radius: 4px;
   padding: 28px;
@@ -614,6 +615,10 @@
   font-family: var(--font-display);
   font-size: 2rem;
   color: var(--blueprint-ink);
+  opacity: 0;
+  transform: translateY(24px);
+}
+.blueprint-scene-layer[data-active="true"] .blueprint-reveal-sample span {
   animation: blueprint-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .blueprint-caption {
@@ -721,66 +726,180 @@
 .new-age-intro {
   opacity: 0;
   transform: translateY(70px);
-  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 1s ease,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.new-age-wrap[data-revealed="true"] .new-age-intro { opacity: 1; transform: none; }
-.new-age-heading { font-size: 48px; line-height: 1.2; max-width: 760px; }
-.new-age-metallic { display: block; width: min(100%, 650px); height: 210px; margin-top: 16px; }
-.new-age-fallback { font-family: var(--font-sans); font-size: 96px; font-weight: 700; }
-.new-age-support { margin-top: 24px; }
-.blueprint-layer-sample { position: relative; overflow: hidden; }
+.new-age-wrap[data-revealed="true"] .new-age-intro {
+  opacity: 1;
+  transform: none;
+}
+.new-age-heading {
+  font-size: 48px;
+  line-height: 1.2;
+  max-width: 760px;
+}
+.new-age-metallic {
+  display: block;
+  width: min(100%, 650px);
+  height: 210px;
+  margin-top: 16px;
+}
+.new-age-fallback {
+  font-family: var(--font-sans);
+  font-size: 96px;
+  font-weight: 700;
+}
+.new-age-support {
+  margin-top: 24px;
+}
+.blueprint-layer-sample {
+  position: relative;
+  overflow: hidden;
+}
 .blueprint-layer-grid {
-  position: absolute; inset: 36px;
+  position: absolute;
+  inset: 36px;
   border: 1px solid var(--blueprint-line);
-  background-image: linear-gradient(var(--blueprint-line) 1px, transparent 1px), linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+  background-image:
+    linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
   background-size: 20px 20px;
-  transform: rotate(-12deg); animation: blueprint-depth 5s ease-in-out infinite alternate;
+  transform: rotate(-12deg);
+  animation: blueprint-depth 5s ease-in-out infinite alternate;
 }
 .blueprint-layer-outline {
-  position: absolute; inset: 55px 65px;
-  border: 1px solid var(--telemetry); transform: rotate(8deg);
+  position: absolute;
+  inset: 55px 65px;
+  border: 1px solid var(--telemetry);
+  transform: rotate(8deg);
   animation: blueprint-depth 5s 0.5s ease-in-out infinite alternate-reverse;
 }
-.blueprint-layer-type { position: relative; font-family: var(--font-display); font-size: 32px; color: var(--blueprint-ink); }
-.blueprint-layer-type span, .blueprint-layer-type strong { display: block; font-weight: 400; }
+.blueprint-layer-type {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--blueprint-ink);
+}
+.blueprint-layer-type span,
+.blueprint-layer-type strong {
+  display: block;
+  font-weight: 400;
+}
 .blueprint-adaptive {
-  width: 100%; max-width: 330px; min-height: 140px; padding: 20px;
-  border: 1px solid var(--blueprint-line); border-radius: 4px;
+  width: 100%;
+  max-width: 330px;
+  min-height: 140px;
+  padding: 20px;
+  border: 1px solid var(--blueprint-line);
+  border-radius: 4px;
   transition: max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.blueprint-adaptive[data-compact="true"] { max-width: 150px; }
-.blueprint-adaptive-heading { color: var(--blueprint-ink); text-align: left; font-size: 20px; }
-.blueprint-adaptive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-.blueprint-adaptive-grid span { height: 32px; border: 1px solid var(--blueprint-line); background: color-mix(in oklab, var(--blueprint-ink) 8%, transparent); }
-.blueprint-adaptive[data-compact="true"] .blueprint-adaptive-grid { grid-template-columns: 1fr; }
-input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--destructive); }
-@keyframes blueprint-depth { to { transform: translateY(-10px) rotate(0); } }
+.blueprint-adaptive[data-compact="true"] {
+  max-width: 150px;
+}
+.blueprint-adaptive-heading {
+  color: var(--blueprint-ink);
+  text-align: left;
+  font-size: 20px;
+}
+.blueprint-adaptive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.blueprint-adaptive-grid span {
+  height: 32px;
+  border: 1px solid var(--blueprint-line);
+  background: color-mix(in oklab, var(--blueprint-ink) 8%, transparent);
+}
+.blueprint-adaptive[data-compact="true"] .blueprint-adaptive-grid {
+  grid-template-columns: 1fr;
+}
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+@keyframes blueprint-depth {
+  to {
+    transform: translateY(-10px) rotate(0);
+  }
+}
 @media (max-width: 1023px), (max-height: 759px) {
-  .blueprint-story { height: auto; }
-  .blueprint-sticky { position: relative; height: auto; min-height: 0; padding: 88px 0; }
+  .blueprint-story {
+    height: auto;
+  }
+  .blueprint-sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 88px 0;
+  }
 }
 @media (max-width: 1023px) {
-  .blueprint-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .blueprint-wheel { display: none; }
-  .blueprint-mobile-tabs { display: flex; justify-content: flex-start; gap: 8px; }
-  .blueprint-mobile-tab { font-size: 13px; padding: 12px; }
-  .blueprint-detail { max-width: 720px; width: 100%; }
+  .blueprint-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .blueprint-wheel {
+    display: none;
+  }
+  .blueprint-mobile-tabs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .blueprint-mobile-tab {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .blueprint-detail {
+    max-width: 720px;
+    width: 100%;
+  }
 }
 @media (max-width: 767px) {
-  
-  .new-age-heading { font-size: 32px; }
-  .new-age-metallic { height: 150px; margin-top: 8px; }
-  .new-age-fallback { font-size: 64px; }
-  .new-age-support { margin-top: 12px; }
-  .blueprint-scene { padding: 20px; }
-  .blueprint-example-card { padding: 20px 12px; min-height: 290px; }
-  .blueprint-reveal-sample { flex-direction: column; gap: 12px; }
-  .blueprint-layer-type { font-size: 28px; }
-  .blueprint-caption { min-height: 130px; }
+  .new-age-heading {
+    font-size: 32px;
+  }
+  .new-age-metallic {
+    height: 150px;
+    margin-top: 8px;
+  }
+  .new-age-fallback {
+    font-size: 64px;
+  }
+  .new-age-support {
+    margin-top: 12px;
+  }
+  .blueprint-scene {
+    padding: 20px;
+  }
+  .blueprint-example-card {
+    padding: 20px 12px;
+    min-height: 290px;
+  }
+  .blueprint-reveal-sample {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .blueprint-layer-type {
+    font-size: 28px;
+  }
+  .blueprint-caption {
+    min-height: 130px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .new-age-intro { opacity: 1; transform: none; }
-  .blueprint-layer-grid, .blueprint-layer-outline { animation: none; }
+  .new-age-intro {
+    opacity: 1;
+    transform: none;
+  }
+  .blueprint-layer-grid,
+  .blueprint-layer-outline {
+    animation: none;
+  }
 }
 
 /* ---- Cinematic scenes ---- */
@@ -814,7 +933,12 @@ body {
   opacity: calc(var(--vis) * 0.9);
   pointer-events: none;
 }
-.arch-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.arch-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
 .arch-shape {
   position: absolute;
   top: 50%;
@@ -825,41 +949,99 @@ body {
   stroke-width: 1;
   opacity: calc(var(--vis) * 0.95);
 }
-.arch-shape .accent { stroke: var(--arch-accent); }
-.arch-shape--left { left: 0; transform: translate(calc((var(--vis) - 1) * 70% - 30%), -50%) rotate(calc((1 - var(--vis)) * -12deg)); }
-.arch-shape--right { right: 0; transform: translate(calc((1 - var(--vis)) * 70% + 30%), -50%) rotate(calc((1 - var(--vis)) * 12deg)); }
-.flux-hero { min-height: 100svh; display: flex; align-items: center; padding-top: 6rem; padding-bottom: 3rem; }
-.flux-hero-wordmark { margin-inline: auto; }
-.flux-hero-strands { left: 0; width: 100%; }
-.flux-new-age { min-height: 100svh; padding: 0; }
-.new-age-intro { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.new-age-heading { margin-inline: auto; }
-.new-age-metallic { margin-inline: auto; transition: filter 1.6s ease 0.4s; filter: drop-shadow(0 0 0 transparent); }
+.arch-shape .accent {
+  stroke: var(--arch-accent);
+}
+.arch-shape--left {
+  left: 0;
+  transform: translate(calc((var(--vis) - 1) * 70% - 30%), -50%)
+    rotate(calc((1 - var(--vis)) * -12deg));
+}
+.arch-shape--right {
+  right: 0;
+  transform: translate(calc((1 - var(--vis)) * 70% + 30%), -50%)
+    rotate(calc((1 - var(--vis)) * 12deg));
+}
+.flux-hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: 0;
+}
+.flux-hero-wordmark {
+  margin-inline: auto;
+  width: min(100%, 760px);
+  height: 280px;
+}
+.flux-hero-strands {
+  left: 0;
+  width: 100%;
+}
+.flux-new-age {
+  min-height: 100svh;
+  padding: 0;
+}
+.new-age-intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.new-age-heading {
+  margin-inline: auto;
+}
+.new-age-metallic {
+  margin-inline: auto;
+  transition: filter 1.6s ease 0.4s;
+  filter: drop-shadow(0 0 0 transparent);
+}
 .new-age-wrap[data-revealed="true"] .new-age-metallic {
   filter: drop-shadow(0 0 28px var(--metal-glow)) drop-shadow(0 0 70px var(--metal-glow));
   animation: metal-pulse 4s ease-in-out 2s infinite alternate;
 }
-@keyframes metal-pulse { to { filter: drop-shadow(0 0 18px var(--metal-glow)) drop-shadow(0 0 40px var(--metal-glow)); } }
+@keyframes metal-pulse {
+  to {
+    filter: drop-shadow(0 0 18px var(--metal-glow)) drop-shadow(0 0 40px var(--metal-glow));
+  }
+}
 /* Liquid glass: stronger edge warp, clear centre, frost behind text */
-.flux-nav-glass.glass-surface { box-shadow: var(--nav-shadow), inset 0 0 18px color-mix(in oklab, var(--foreground) 16%, transparent), inset 0 0 2px color-mix(in oklab, var(--foreground) 40%, transparent); }
+.flux-nav-glass.glass-surface {
+  box-shadow:
+    var(--nav-shadow),
+    inset 0 0 18px color-mix(in oklab, var(--foreground) 16%, transparent),
+    inset 0 0 2px color-mix(in oklab, var(--foreground) 40%, transparent);
+}
 .flux-nav-frost {
   border-radius: 999px;
   background: color-mix(in oklab, var(--background) 35%, transparent);
   backdrop-filter: blur(10px);
 }
-.light .blueprint-section { --blueprint: oklch(0.42 0.11 245); }
-@media (prefers-reduced-motion: reduce) {
-  .cinema-scene { --vis: 1 !important; }
-  .new-age-metallic { animation: none !important; }
+.light .blueprint-section {
+  --blueprint: oklch(0.42 0.11 245);
 }
-.flux-hero > .scene-content { filter: none; width: 100%; }
-.new-age-wrap { width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .cinema-scene {
+    --vis: 1 !important;
+  }
+  .new-age-metallic {
+    animation: none !important;
+  }
+}
+.flux-hero > .scene-content {
+  filter: none;
+  width: 100%;
+}
+.new-age-wrap {
+  width: 100%;
+}
 
 /* Light follows the letter edges, without washing out the wordmark. */
 .flux-hero-wordmark canvas {
   filter: drop-shadow(0 0 12px var(--hero-letter-glow)) drop-shadow(0 0 38px var(--hero-light-glow));
 }
-.flux-nav-mark { animation: flux-mark-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.flux-nav-mark {
+  animation: flux-mark-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 .flux-nav-mark,
 .flux-nav-mark:hover,
 .flux-nav-mark:focus-visible {
@@ -869,12 +1051,18 @@ body {
   outline: none;
 }
 @keyframes flux-mark-enter {
-  from { opacity: 0; transform: translateY(-8px) scale(0.88); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .flux-signature {
   position: relative;
-  height: 165svh;
+  height: 220svh;
   --signature-line: 0;
   --signature-outline: 0;
   --signature-fl: 0;
@@ -901,10 +1089,18 @@ body {
   opacity: var(--signature-reveal);
   transform: translateY(var(--signature-text-y));
 }
-.flux-signature-connector { width: 2px; height: 80px; margin-top: 28px; overflow: visible; }
+.flux-signature-connector {
+  width: 2px;
+  height: 80px;
+  margin-top: 28px;
+  overflow: visible;
+}
 .flux-signature-connector path {
-  fill: none; stroke: var(--foreground); stroke-width: 1;
-  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-line));
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--signature-line));
 }
 .flux-signature-mark {
   position: relative;
@@ -915,21 +1111,101 @@ body {
   transform: translateY(var(--signature-mark-y)) scale(var(--signature-scale));
   transform-origin: center;
 }
-.flux-signature-drawing { display: block; width: 100%; height: 100%; overflow: visible; }
+.flux-signature-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 .flux-signature-outline {
-  fill: none; stroke: var(--foreground); stroke-width: 9;
-  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--signature-outline));
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 9;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--signature-outline));
 }
 .flux-signature-brush {
-  fill: none; stroke: var(--signature-mask); stroke-width: 62; stroke-linecap: round; stroke-linejoin: round;
+  fill: none;
+  stroke: var(--signature-mask);
+  stroke-width: 38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.flux-signature-brush path { stroke-dasharray: 1; }
-.signature-fl { stroke-dashoffset: calc(1 - var(--signature-fl)); }
-.signature-u { stroke-dashoffset: calc(1 - var(--signature-u)); }
-.signature-x { stroke-dashoffset: calc(1 - var(--signature-x)); }
-.flux-signature-ink { fill: var(--signature-red); }
-.flux-signature-finished { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--signature-finish); }
+.flux-signature-brush path {
+  stroke-dasharray: 1;
+}
+.signature-fl {
+  stroke-dashoffset: calc(1 - var(--signature-fl));
+}
+.signature-u {
+  stroke-dashoffset: calc(1 - var(--signature-u));
+}
+.signature-x {
+  stroke-dashoffset: calc(1 - var(--signature-x));
+}
+.flux-signature-ink {
+  fill: var(--signature-red);
+}
+.flux-signature-complete {
+  opacity: var(--signature-finish);
+}
 @media (prefers-reduced-motion: reduce) {
-  .flux-signature { height: auto; }
-  .flux-signature-stage { position: relative; height: auto; min-height: 600px; }
+  .flux-signature {
+    height: auto;
+  }
+  .flux-signature-stage {
+    position: relative;
+    height: auto;
+    min-height: 600px;
+  }
+}
+
+/* Hand-drafted emphasis: the offer, not another badge. */
+.chalk-free {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.chalk-free::before {
+  content: "";
+  position: absolute;
+  inset: 52% -6% 1%;
+  z-index: -1;
+  background: color-mix(in oklab, var(--telemetry) 30%, transparent);
+  transform: rotate(-2deg);
+  clip-path: polygon(1% 8%, 99% 0, 97% 90%, 3% 100%);
+}
+.chalk-free svg {
+  position: absolute;
+  inset: -16% -12%;
+  width: 124%;
+  height: 132%;
+  fill: none;
+  stroke: var(--telemetry);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.chalk-free svg path + path {
+  opacity: 0.5;
+  stroke-width: 1;
+}
+@media (max-width: 767px) {
+  .flux-hero-wordmark {
+    height: 210px;
+  }
+  .blueprint-scene-surface {
+    min-height: 310px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-scene-layer {
+    opacity: 0;
+    transform: none;
+  }
+  .blueprint-scene-layer[data-active="true"] {
+    opacity: 1;
+  }
 }

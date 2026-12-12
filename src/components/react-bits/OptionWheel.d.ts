@@ -3,6 +3,7 @@ interface Props {
   items: string[];
   defaultSelected?: number;
   selected?: number;
+  position?: number;
   onChange?: (index: number, item: string) => void;
   textColor?: string;
   activeColor?: string;

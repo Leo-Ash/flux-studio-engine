@@ -5,8 +5,7 @@ import { useTheme } from "./useTheme";
 import GlassSurface from "@/components/react-bits/GlassSurface";
 import GooeyNav from "@/components/react-bits/GooeyNav";
 import { Button } from "@/components/ui/button";
-import darkLogo from "@/assets/flux-cutout-dark.png.asset.json";
-import lightLogo from "@/assets/flux-cutout-light.png.asset.json";
+import { signatureSilhouette } from "./signature-paths";
 
 const items = [
   { label: "Home", href: `${import.meta.env.BASE_URL}#home` },
@@ -76,20 +75,9 @@ export function FluxNav() {
             className="flux-nav-mark h-10 w-10 shrink-0 overflow-hidden rounded-lg border-0 p-0 shadow-none outline-none hover:bg-transparent focus-visible:ring-0 focus-visible:outline-none"
           >
             <Link to="/" aria-label="Flux Studios home">
-              <img
-                src={darkLogo.url}
-                alt=""
-                className="block h-10 w-10 object-contain [.light_&]:hidden"
-                width={40}
-                height={40}
-              />
-              <img
-                src={lightLogo.url}
-                alt=""
-                className="hidden h-10 w-10 object-contain [.light_&]:block"
-                width={40}
-                height={40}
-              />
+              <svg viewBox="40 35 245 255" className="flux-nav-symbol h-10 w-10" aria-hidden="true">
+                <path d={signatureSilhouette} />
+              </svg>
             </Link>
           </Button>
 
